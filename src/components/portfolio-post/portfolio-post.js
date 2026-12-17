@@ -75,7 +75,7 @@ export default function Post({ data }) {
 
         {image && (
           <div ref={heroRef} className="scroll-reveal posthero">
-            <img src={image} alt={`${title} screenshot`} loading="lazy" />
+            <img src={image} alt={frontmatter.imageAlt || `${title} screenshot`} loading="lazy" />
           </div>
         )}
 
@@ -108,6 +108,7 @@ export const query = graphql`
           live
         }
         image
+        imageAlt
       }
     }
   }
