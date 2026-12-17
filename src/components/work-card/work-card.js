@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "gatsby";
+import ProjectImage from "../project-image";
 
 export const CATEGORY_LABELS = {
   "design-systems": "Design Systems",
@@ -25,8 +26,8 @@ export const WorkCard = ({ node }) => {
     <article className="wcard" data-category={fm.category}>
       <Link to={`/${fm.slug}`} className="wcard-media" aria-hidden="true" tabIndex={-1}>
         <div className="media">
-          {fm.image && <img src={fm.image} alt="" loading="lazy" />}
-          <span className="media-cap">{fm.title}</span>
+          {fm.image && <ProjectImage image={fm.image} imageStill={fm.imageStill} />}
+          {!fm.links?.appstore && <span className="media-cap">{fm.title}</span>}
         </div>
       </Link>
       <span className="wcard-cat">{CATEGORY_LABELS[fm.category] || fm.category}</span>

@@ -1,6 +1,7 @@
 import React from "react";
 import { graphql, Link } from "gatsby";
 import Layout from "../layout/layout";
+import ProjectImage from "../project-image";
 import { useScrollReveal } from "../../motion";
 
 const CATEGORY_LABELS = {
@@ -75,7 +76,11 @@ export default function Post({ data }) {
 
         {image && (
           <div ref={heroRef} className="scroll-reveal posthero">
-            <img src={image} alt={frontmatter.imageAlt || `${title} screenshot`} loading="lazy" />
+            <ProjectImage
+              image={image}
+              imageStill={frontmatter.imageStill}
+              alt={frontmatter.imageAlt || `${title} screenshot`}
+            />
           </div>
         )}
 
@@ -108,6 +113,7 @@ export const query = graphql`
           live
         }
         image
+        imageStill
         imageAlt
       }
     }

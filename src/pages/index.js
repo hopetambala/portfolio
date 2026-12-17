@@ -10,9 +10,9 @@ const SELECTED = [
   // { slug: "collage-etsy", title: "Collage @ Etsy", role: "Sr. SWE · Design Systems", tags: "React/TS · Storybook", image: "/images/projects/collage-etsy.gif" },
   { slug: "dlite-tokens", title: "dLite Design System", role: "Open source", tags: "Tokens · DTCG", image: "/images/projects/dlite-tokens.gif" },
   { slug: "puente-collect", title: "Puente Collect & Manage", role: "Nonprofit", tags: "React Native · Next.js · Flask · Django · AWS", image: "/images/projects/puente-manage-hero.gif" },
-  { slug: "try", title: "Try — Your Triathlon Coach", role: "App Store", tags: "Swift · watchOS · HealthKit", image: "/images/projects/try-today.jpg" },
-  { slug: "sneaks", title: "SNEAKS | Collection Tracker", role: "App Store", tags: "React Native · Next.js · Supabase", image: "/images/projects/sneaks-mobile.gif" },
-  { slug: "hablalora", title: "HablaLora", role: "App Store", tags: "React Native · Expo", image: "/images/projects/hablalora-goal.jpg" },
+  { slug: "try", title: "Try — Your Triathlon Coach", role: "App Store", tags: "Swift · watchOS · HealthKit", image: "/images/projects/try-still.webp" },
+  { slug: "sneaks", title: "SNEAKS | Collection Tracker", role: "App Store", tags: "React Native · Next.js · Supabase", image: "/images/projects/sneaks-still.webp" },
+  { slug: "hablalora", title: "HablaLora", role: "App Store", tags: "React Native · Expo", image: "/images/projects/hablalora-still.webp" },
   { slug: "commonplace-cityblock", title: "Commonplace @ Cityblock", role: "Sr. UX Engineer", tags: "React/TS · Figma", image: "/images/projects/commonplace-cityblock.gif" },
 ];
 

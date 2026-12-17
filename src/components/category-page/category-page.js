@@ -77,6 +77,7 @@ export const query = graphql`
           description
           tech
           image
+          imageStill
           links {
             appstore
             live

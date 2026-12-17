@@ -31,6 +31,7 @@ const WorkPage = ({ pageContext = {} }) => {
             description
             tech
             image
+            imageStill
             active
             links {
               appstore

@@ -10,33 +10,43 @@ selectedProject: true
 links:
   appstore: 'https://apps.apple.com/us/app/hablalora/id6762737766'
   website: 'https://hablalora.netlify.app/'
-image: /images/projects/hablalora-goal.jpg
+image: /images/projects/hablalora-preview.webp
+imageStill: /images/projects/hablalora-still.webp
+imageAlt: HablaLora asking for a Spanish verb form, explaining a missed accent, and showing the verb library.
 description: >-
-  A Spanish verb conjugation trainer on the App Store, with a public page for
-  the same pitch. Built with Expo and the same dLite design tokens as this site.
+  I built a Spanish practice app for the conjugations I’d forgotten since
+  the Peace Corps. It knows when a missing accent changes the answer.
 tech:
   - React Native
   - Expo
-  - style-dictionary-dlite-tokens
-  - Zustand
+  - TypeScript
 ---
 
-When I went to the Peace Corps, I had a great opportunity to learn spanish. However, I've lost so much of it! One of the biggest things I want to practice and remaster is how to conjugate 500 of the most commonly used verbs in the spanish language across all tenses! Most conjugation apps are either too gamified to take seriously or too dry to stick with. HablaLora is the one I actually wanted to use, focused on pattern recognition, audio pronunciation, and deliberate practice across all major tenses. It's on the App Store, and [the public page](https://hablalora.netlify.app/) is the same story: what it drills, what it never collects, and how to get it.
+I learned Spanish in the Peace Corps. As I got out of practice, I could still recognize a verb on the page and then get stuck halfway through a sentence trying to find the right ending.
 
-## What it does
+I built **HablaLora** to practice that moment. It gives me a verb, a tense, and a person. I have to come up with the word and type it.
 
-The app is built around a quiz engine that lets you drill conjugation patterns rather than random vocabulary. You pick your tenses (present, preterite, imperfect, subjunctive…), filter by irregular pattern class (stem-changing, yo-irregular, future-stem, fully irregular), and optionally limit to your own saved verb list. Every answer gets native-speaker audio from a bundled library of several hundred Mexican Spanish mp3s. No network required.
+One of the trickiest decisions was what to do when I got every letter right.
 
-![How it sticks: short sessions, smart repetition that brings hard verbs back sooner, and a daily streak](/images/projects/hablalora-srs.jpg)
+## The accent that changes the answer
 
-There's also a structured Learn side: each tense has a rules page explaining the pattern and an examples page showing it across several verbs. The Library tab is a searchable, filterable verb database; tap any entry for a full conjugation table. Progress is tracked across sessions so you can see your accuracy by tense and pattern over time.
+*Hablo* means “I speak.” *Habló* means “he spoke” or “she spoke.” My first version stripped accents before comparing answers to make typing on a phone easier. It would happily give me credit for the wrong person and the wrong tense.
 
-## Powered by my design system
+I checked every conjugation in the app. Across 504 verbs, **5,258 forms** became indistinguishable from another form of the same verb once the accents came off.
 
-The same `style-dictionary-dlite-tokens` package that themes this portfolio site runs the app's color system. The React Native distribution ships typed JavaScript token objects (via the `rn/` path of the package) that the app's `useTheme()` hook consumes directly. The exact same primitive and semantic token names, just resolved to React Native color values instead of CSS custom properties.
+Now the app checks each verb's own table. Type *comi* for *comí* and it lets that pass. Type *hablo* for *habló* and it shows the two forms side by side, calls out the accent, and marks the answer for review.
 
-Every brand (Survivor, Puente, Kooky, and their variants) and both light and dark modes are available in-app, and users can switch from the Settings tab. The result is that a token change or a new brand in the dLite package propagates to both the web portfolio and the mobile app in the same release: one token layer, two surfaces.
+![A practice question asking for the past tense of hablar](/images/projects/hablalora-question.webp)
+![The answer screen comparing hablo with habló and highlighting the missing accent](/images/projects/hablalora-accent.webp)
 
-## Stack
+## Remembering exactly what I missed
 
-React Native 0.81 + Expo Router, TypeScript, Zustand for state, React Native Reanimated for the animated tab bar and quiz transitions, React Native Audio for pronunciation playback, and `style-dictionary-dlite-tokens` for the full design token layer.
+I might get *hablo* right every time and still stumble over *habló*. If I kept one score for the whole verb, the easy answers would bury the one I needed to practice.
+
+I gave each combination of verb, tense, and person its own review schedule. A miss brings that form back for review the next day. After two correct reviews in a row, the interval stretches to six days. The other forms keep their own schedules.
+
+## Finding the pattern
+
+Sometimes the problem is bigger than one ending. If I keep missing *pienso* and *quiero*, I can pull together a session of verbs where the stem changes from *e* to *ie*. I can also save a personal list and work through just those verbs.
+
+I built the quizzes in React Native and bundled the verb tables and pronunciation audio with the app. I can hear the word, look up the rest of its forms, and finish a session offline.
