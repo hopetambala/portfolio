@@ -141,6 +141,62 @@ async function addFrames(page, encoder, count, intervalMs) {
 }
 
 const CUSTOM_CAPTURES = {
+  // Re-run: npm run screenshot:projects -- --only=operation-santa
+  "operation-santa": async (page, outFile) => {
+    // Use the site's fictional season, including the letter editor from the
+    // volunteer guide. Frame each task in the original 1280px app coordinates.
+    const steps = [
+      ["families", "Review family sign-ups", 236, 0, 1044],
+      ["address", "Verify addresses", 236, 68, 1044],
+      ["letter-cleanup", "Review letters to Santa", 236, 0, 1044],
+      ["routes", "Plan team routes", 249, 236, 1025],
+      ["sorting", "Pack gifts by wish list", 222, 305, 710],
+      ["letters", "Prepare team packets", 506, 323, 763],
+    ];
+    const width = 1120;
+    const height = 700;
+    await page.setViewportSize({ width, height });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.addStyleTag({ content: `
+      #demo { position: fixed; inset: 0; z-index: 2; width: 100%; padding: 48px 0; }
+      #demo::before { height: 100%; border-radius: 0; }
+      #preview { width: 930px; }
+      .titlebar { height: 64px; padding: 0 22px; font-size: 26px; }
+      .titlebar strong { font-size: 18px; }
+      .transport { font-size: 18px; color: var(--green); }
+      .stage { height: 536px; }
+      .screen { transform: none !important; }
+    ` });
+    await page.locator(".titlebar strong").evaluate((label) => {
+      label.lastChild.textContent = "Operation Santa";
+    });
+    const encoder = makeEncoder(width, height, 1);
+    encoder.setDelay(2600);
+    for (const [index, [id, title, x, y, cropWidth]] of steps.entries()) {
+      await page.evaluate(async ({ id, title, x, y, cropWidth, index, count }) => {
+        const screen = document.querySelector("#preview .screen");
+        screen.src = id === "letter-cleanup"
+          ? new URL("assets/images/letter-cleanup.png", document.baseURI).href
+          : document.querySelector(`link[data-frame="${id}"]`).href;
+        await screen.decode();
+        const scale = screen.parentElement.clientWidth / cropWidth;
+        screen.style.width = `${1280 * scale}px`;
+        screen.style.left = `${-x * scale}px`;
+        screen.style.top = `${-y * scale}px`;
+        document.querySelector("#caption").textContent = title;
+        document.querySelector(".transport").textContent = `${index + 1} / ${count}`;
+        document.querySelectorAll("#chapters button").forEach((bar, i) => {
+          bar.style.setProperty("--fill", i <= index ? 1 : 0);
+        });
+      }, { id, title, x, y, cropWidth, index, count: steps.length });
+      const frame = await page.screenshot();
+      encoder.addFrame(PNG.sync.read(frame).data);
+    }
+    encoder.finish();
+    fs.writeFileSync(outFile, encoder.out.getData());
+    return outFile;
+  },
+
   // Re-run: npm run screenshot:projects -- --only=collage-etsy
   // Uses a stealth browser context — etsy.com blocks stock headless Chromium.
   "collage-etsy": async (_defaultPage, outFile, browser) => {
@@ -406,11 +462,9 @@ async function run() {
   fs.mkdirSync(OUTPUT_DIR, { recursive: true });
 
   const browser = await chromium.launch();
-  const page = await browser.newPage();
-  await page.setViewportSize(VIEWPORT);
-
   for (const { filePath, slug, url } of targets) {
     console.log(`🎬  ${slug}  →  ${url}`);
+    const page = await browser.newPage({ viewport: VIEWPORT });
     try {
       await navigate(page, url);
 
@@ -427,6 +481,8 @@ async function run() {
       console.log(`   ✓  ${path.relative(process.cwd(), outFile)}  (${sizeKB} KB)`);
     } catch (err) {
       console.error(`   ✗  ${slug}: ${err.message}`);
+    } finally {
+      await page.close();
     }
   }
 
