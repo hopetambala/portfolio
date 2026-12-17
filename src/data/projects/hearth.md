@@ -7,7 +7,7 @@ categories:
 role: Software Engineer
 date: '2026-10-01'
 selectedProject: false
-image: /images/projects/hearth.png
+image: /images/projects/hearth.gif
 description: >-
   A family task manager for iPhone and Mac. Pick a recipe and Hearth adds
   the ingredients to a shared grocery list and puts the shopping on someone's
