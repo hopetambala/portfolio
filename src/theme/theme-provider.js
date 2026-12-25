@@ -8,9 +8,9 @@ import {
 } from "./brands";
 
 const ThemeContext = createContext(null);
+const defaultTheme = { brand: DEFAULT_BRAND, mode: DEFAULT_MODE };
 
 function load() {
-  if (typeof window === "undefined") return { brand: DEFAULT_BRAND, mode: DEFAULT_MODE };
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (raw) {
@@ -26,7 +26,7 @@ function load() {
       return { brand, mode };
     }
   } catch (e) {}
-  return { brand: DEFAULT_BRAND, mode: DEFAULT_MODE };
+  return defaultTheme;
 }
 
 /** Write the resolved attributes the scoped CSS keys off of. */
@@ -39,22 +39,29 @@ function applyToDocument(brand, mode) {
 }
 
 export function ThemeProvider({ children }) {
-  const [{ brand, mode }, setState] = useState(load);
+  // Match Gatsby's HTML during hydration. The pre-body script already applies
+  // the saved colors, so leave the document and storage alone until we load it.
+  const [state, setState] = useState(null);
+  const { brand, mode } = state ?? defaultTheme;
 
   useEffect(() => {
+    setState(load());
+  }, []);
+
+  useEffect(() => {
+    if (!state) return;
+    const { brand, mode } = state;
     applyToDocument(brand, mode);
     try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ brand, mode }));
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch (e) {}
-  }, [brand, mode]);
 
-  useEffect(() => {
     if (mode !== "system") return;
     const mql = window.matchMedia("(prefers-color-scheme: dark)");
     const onChange = () => applyToDocument(brand, "system");
     mql.addEventListener("change", onChange);
     return () => mql.removeEventListener("change", onChange);
-  }, [brand, mode]);
+  }, [state]);
 
   const value = {
     brand,
