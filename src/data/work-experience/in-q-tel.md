@@ -11,4 +11,4 @@ time: "2019 - 2020"
 order: 1
 ---
 
-As an engineer at IQT, a non-profit that invests in tech to accelerate development for the CIA and other U.S. government agencies to enhance national security, I created comparative design evaluations, mockups, and engineering prototypes for Cyber Reboot, IQT's open-source cybersecurity and network visualization software team.
+I worked on Cyber Reboot, an open-source cybersecurity initiative at In-Q-Tel. I conducted comparative design evaluations, created mockups and built interactive prototypes to help analysts visualize and make sense of network activity.

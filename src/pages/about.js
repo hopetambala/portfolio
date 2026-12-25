@@ -10,17 +10,17 @@ const RESUME_URL =
 const SKILLS = [
   {
     title: "Design Systems",
-    blurb: "Tokens, components, and the tooling that keeps them adopted at scale.",
+    blurb: "I get pretty excited about building things that other engineers use to build things.",
     items: ["Design tokens (DTCG)", "Component libraries", "Codemods & migrations", "Storybook", "Accessibility"],
   },
   {
     title: "Product Engineering",
-    blurb: "Full-stack delivery across cross-platform mobile and web.",
+    blurb: "I enjoy working on pretty much every aspect of an application, from the database to the little animation that plays when you click a button.",
     items: ["React / TypeScript", "React Native", "Node · GraphQL · Express", "Next.js", "Cloud (AWS)"],
   },
   {
-    title: "Craft & Creative",
-    blurb: "The details that make products feel considered, and a camera on the side.",
+    title: "Design & Photography",
+    blurb: "I've always had an affinity for visual design. I get to explore that both in the interfaces I build and the photographs I take.",
     items: ["Motion & interaction", "CSS architecture", "Prototyping", "Photography", "Figma"],
   },
 ];
@@ -65,8 +65,8 @@ const AboutPage = () => {
         </h1>
         <div className="lead-row">
           <p className="lede">
-            Senior software engineer and design technologist. I build design
-            systems and the products they power.
+            I'm a software engineer, photographer, former Peace Corps volunteer
+            and an individual with a seemingly endless supply of hobbies.
           </p>
           <div className="btn-row">
             <a className="btn btn-primary" href="mailto:hopetambala@gmail.com">
@@ -86,7 +86,7 @@ const AboutPage = () => {
             <img src="/images/about/personal.jpeg" alt="Hope Tambala" />
           </div>
           <div>
-            <h2 className="h-lg">From candlelight to design systems.</h2>
+            <h2 className="h-lg">A little bit about myself.</h2>
             <div
               className="body"
               style={{ marginTop: "1.2rem" }}
@@ -100,7 +100,7 @@ const AboutPage = () => {
       <section className="wrap ed-section ed-section--border ed">
         <span className="kicker">Experience</span>
         <h2 className="h-lg" style={{ margin: "1rem 0 clamp(1.5rem, 4vw, 2.5rem)" }}>
-          Where I've built.
+          Where I've worked.
         </h2>
         <div className="tline" ref={tlineRef}>
           {experiences.map((exp) => {

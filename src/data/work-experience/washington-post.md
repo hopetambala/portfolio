@@ -10,4 +10,6 @@ time: "2020 - 2022"
 order: 2
 ---
 
-As a member of The Washington Post's Research, Experimentation, and Design team (RED), I worked on developing advertising products and applications for the Post, advertisers, and other publishers. Did a lot of work on cloud-native micro-services using AWS Resources and support the orchestration of existing product infrastructure using tools like AWS Codepipeline and AWS Codebuild.
+I worked on the Research, Experimentation and Design team (affectionately referred to as RED), building advertising products for The Washington Post, its advertisers and other publishers.
+
+I also spent quite a bit of time getting acquainted with the seemingly endless number of services Amazon Web Services has to offer.

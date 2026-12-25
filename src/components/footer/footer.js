@@ -26,7 +26,11 @@ const Footer = () => {
     <footer className={styles.footer}>
       <div className="wrap">
         <span className="kicker">Let's talk</span>
-        <h2 className={`display ${styles.cta}`}>Let's build something.</h2>
+        <h2 className={`display ${styles.cta}`}>Let's build something cool.</h2>
+        <p className="body" style={{ maxWidth: "52ch", marginTop: "1.5rem" }}>
+          If you've made it this far down my website, I imagine we have at
+          least a few things in common. I'd love to hear from you.
+        </p>
         <div className={styles.actions}>
           <a className="btn btn-primary" href="mailto:hopetambala@gmail.com">
             hopetambala@gmail.com <span className="arr">→</span>

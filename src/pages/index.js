@@ -17,7 +17,7 @@ const SELECTED = [
 ];
 
 const STATS = [
-  { n: "10+", l: "Years shipping" },
+  { n: "10+", l: "Years of experience" },
   { n: "3", l: "Design systems" },
   { n: "1", l: "Nonprofit co-founded" },
 ];
@@ -86,18 +86,25 @@ function Showcase() {
         Powered by my design system
       </span>
       <h2 className="h-lg" style={{ marginTop: "1rem", maxWidth: "20ch", marginInline: "auto" }}>
-        This whole site re-skins with my open-source tokens.
+        I built a design system for my personal projects.
       </h2>
-      <p className="body" style={{ maxWidth: "52ch", margin: "1rem auto 0" }}>
-        Every color, radius, and shadow is a live{" "}
-        <code className="mono">style-dictionary-dlite-tokens</code> token. Tap a brand
-        to watch it switch. The same engine ships in the npm package.
-      </p>
+      <div className="body" style={{ maxWidth: "52ch", margin: "1rem auto 0" }}>
+        <p>
+          And seeing as though this website is one of my personal projects, I
+          figured it'd be a pretty good place to show you how it works.
+        </p>
+        <p>
+          Go ahead and pick one of the brands below. Pay attention to the
+          typography, colors and some of the more subtle differences between them.
+        </p>
+        <p>Personally, I'm curious as to what you think of Kooky.</p>
+      </div>
       <div className="chips">
         {brands.map((b) => (
           <button
             key={b.path}
             className={`chip ${b.path === brand ? "is-active" : ""}`}
+            aria-pressed={b.path === brand}
             onClick={() => setBrand(b.path)}
           >
             <span className="sw">
@@ -108,6 +115,9 @@ function Showcase() {
           </button>
         ))}
       </div>
+      <Link to="/dlite-tokens/" className="wcard-go" style={{ marginTop: "1.5rem" }}>
+        Read more about dLite <span className="arr">→</span>
+      </Link>
     </div>
   );
 }
@@ -128,15 +138,17 @@ const Home = () => {
         </h1>
         <div className="heroC-sub">
           <p className="lede">
-            A decade of skin in the game across cross-platform mobile and web,
-            turning fuzzy ideas into delightful websites, SaaS products, and robust frontend systems.
+            Hey, I'm Hope! I'm a senior software engineer at Etsy, co-founder of
+            a tech nonprofit and an avid photographer. I've spent over a decade
+            building software for mobile and web, both professionally and for my
+            own amusement.
           </p>
           <div className="btn-row">
             <Link className="btn btn-primary" to="/work">
-              View work <span className="arr">→</span>
+              Check out my work <span className="arr">→</span>
             </Link>
             <a className="btn btn-ghost" href="mailto:hopetambala@gmail.com">
-              Contact
+              Hit me up!
             </a>
           </div>
         </div>
@@ -148,9 +160,14 @@ const Home = () => {
       {/* 2. Selected work */}
       <section className="wrap ed-section ed-section--border ed">
         <span className="kicker">Selected work</span>
-        <h2 className="h-lg" style={{ margin: "1rem 0 clamp(1.5rem, 4vw, 2.5rem)" }}>
+        <h2 className="h-lg" style={{ marginTop: "1rem" }}>
           A few things I'm proud of.
         </h2>
+        <p className="body" style={{ maxWidth: "60ch", margin: "1rem 0 clamp(1.5rem, 4vw, 2.5rem)" }}>
+          A combination of things I've gotten paid to build, things I've
+          volunteered to build and things I've built because I was curious as to
+          whether or not I could.
+        </p>
         <div ref={listRef} className="scroll-reveal">
           <SelectedWork />
         </div>
@@ -162,7 +179,7 @@ const Home = () => {
           <div>
             <span className="kicker">About</span>
             <h2 className="h-lg" style={{ marginTop: "1rem" }}>
-              From candlelight to design systems.
+              How I got into all of this.
             </h2>
             <div className="statline">
               {STATS.map((s) => (
@@ -175,17 +192,23 @@ const Home = () => {
           </div>
           <div className="body">
             <p>
-              Serving in the Peace Corps, I found the spark for the
-              transformative power of technology. Through candlelit nights over
-              paper health records, I learned what it feels like to <strong>not</strong> have the internet at your fingertips.
+              I attribute a pretty significant portion of my career as a software
+              engineer to my time as a Peace Corps volunteer in the Dominican Republic.
             </p>
             <p>
-              Today I'm a senior engineer building design systems at Etsy, and a
-              co-founder of <a href="https://puente.org" target="_blank" rel="noreferrer">Puente</a>, a nonprofit shipping real-time tools for health work in the field.
+              While I was there, I co-founded{" "}
+              <a href="https://www.puente-dr.org/" target="_blank" rel="noreferrer">Puente</a>,
+              a tech nonprofit that builds software to help identify and respond
+              to the health needs of underserved communities.
+            </p>
+            <p>
+              Fast-forward a few years and I'm building design systems at Etsy,
+              still working on Puente and finding increasingly creative ways to
+              turn my hobbies into software engineering projects.
             </p>
             <p>
               <Link to="/about" className="wcard-go" style={{ marginTop: "0.5rem" }}>
-                Read the full story <span className="arr">→</span>
+                A little more about me <span className="arr">→</span>
               </Link>
             </p>
           </div>
