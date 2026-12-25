@@ -51,5 +51,30 @@
     "jest": "^30.3.0",
     "playwright": "^1.60.0",
     "pngjs": "^7.0.0"
+  },
+  "overrides": {
+    "@ardatan/relay-compiler": {
+      "immutable": "3.8.4"
+    },
+    "@graphql-codegen/plugin-helpers": {
+      "lodash": "4.18.1"
+    },
+    "@graphql-tools/utils@<12.0.2": "12.1.0",
+    "css-minimizer-webpack-plugin": {
+      "serialize-javascript": "7.1.6"
+    },
+    "css-select@4": "7.0.0",
+    "domutils@<4.1.0": "4.1.2",
+    "external-editor": {
+      "tmp": "0.2.7"
+    },
+    "gatsby": {
+      "@graphql-tools/code-file-loader": "8.1.43",
+      "@graphql-tools/load": "8.1.21",
+      "path-to-regexp": "0.1.13",
+      "query-string": "9.5.1",
+      "webpack-dev-middleware": "7.4.6"
+    },
+    "sharp@<0.35.5": "0.35.6"
   }
 }
