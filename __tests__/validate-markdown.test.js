@@ -49,7 +49,12 @@ const VALID_CATEGORIES = [
   "professional",
 ];
 
-const INACTIVE_SLUGS = ["dlite-web-components", "listings-tracker"];
+const INACTIVE_SLUGS = [
+  "dlite-web-components",
+  "listings-tracker",
+  "stakeout",
+  "survivor-app",
+];
 const SHIPPED_APP_SLUGS = ["try", "hablalora", "sneaks"];
 
 describe("Project files have required frontmatter", () => {

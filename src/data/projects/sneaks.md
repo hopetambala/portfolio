@@ -1,5 +1,5 @@
 ---
-title: SNEAKS | Collection Tracker
+title: SNEAKS - Collection Tracker
 slug: sneaks
 category: apps
 categories:

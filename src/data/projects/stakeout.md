@@ -7,6 +7,7 @@ categories:
 role: Full-Stack Engineer
 date: '2026-05-01'
 selectedProject: false
+active: false
 links:
   live: 'https://stakeout.vercel.app/'
   github: 'https://github.com/hopetambala/stakeout'

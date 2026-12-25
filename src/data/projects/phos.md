@@ -10,30 +10,31 @@ selectedProject: false
 image: /images/projects/phos.webp
 imageAlt: A phos filmstrip of Santa Barbara photographs. Find your frame. Shape the light. Keep the original.
 description: >-
-  I built a RAW photo editor for Mac around my own photography. I can sort
-  through a shoot, develop a favorite, and back up every edit by copying
-  one folder.
+  I wanted to keep my favorite darktable presets and make editing my photos
+  a little easier. So I built a RAW photo editor for Mac.
 tech:
   - Electron
   - Rust
   - WebGPU
 ---
 
-The Christmas lights were white. My photo editor turned them cyan. The test I wrote to catch color problems passed.
+If you've spent any time poking around [my photo journal](/journal/), you know I love taking pictures. What I didn't particularly love was paying Adobe every month to edit them.
 
-I built **phos**, a RAW photo editor for Mac, around the way I work on [my photographs](/journal/). I wanted to open a folder from a trip, pick a handful of frames, and start with the looks I'd dialed in for my camera. I wanted to keep the whole thing on my Mac, from the first pass through the photos to the final JPEG.
+So I switched from Lightroom to [darktable](https://www.darktable.org/). And honestly, I was really happy with how my photos were coming out. I'd even created a few presets for my Sony that I used on pretty much everything I shot.
 
-## The last photo comes first
+But for the life of me I couldn't get comfortable with masking in darktable. All I wanted to do was brighten up someone's face without brightening up the entire picture.
 
-My library had 6,165 photos when I tested the contact sheet. If I started making thumbnails from the beginning, the pictures I'd just taken would be the last ones ready.
+Now, could I have spent a little more time learning how to use darktable? Absolutely.
 
-I made the grid open on the newest row and put the visible photos first in line. Scroll back a few years and the queue changes priorities. In a test with thumbnails already cached, the first **14 photos appeared in 1.3 seconds**. It took 5.2 seconds to finish sorting the library by capture date.
+I built a photo editor instead 😂
 
-I also changed what a click does. The first version opened the editor every time I clicked a frame. Try picking three shots of the same scene that way. Now a click selects, a double-click opens, and the filmstrip lets me step through the neighboring shots while I edit.
+**phos** is a RAW photo editor I built for my Mac using Electron, Rust and WebGPU. I can open up a folder of pictures from a trip, pick out my favorites and start editing. All of my edits live in a little JSON file alongside each photo, so when I back up the folder, they come with it.
 
-## What should Reset do?
+## I wanted to bring my presets with me
 
-I took this photo outside the Arlington Theatre in Santa Barbara. Switch between the three versions and watch the white stucco above the marquee. The histogram and the controls on the right change with the picture. Select the image to see it at full size.
+I'd already spent a good bit of time getting the colors just right in darktable. So I wrote a script that reads the settings from my darktable presets and turns them into what I call “Looks” in phos.
+
+Here's a shot I took of the Arlington Theatre in Santa Barbara. Try toggling between the original and two of those Looks.
 
 <figure class="project-comparison" aria-label="Compare the Arlington Theatre in phos">
   <label><input type="radio" name="phos-look" checked> Original</label>
@@ -44,22 +45,14 @@ I took this photo outside the Arlington Theatre in Santa Barbara. Switch between
   <a href="/images/projects/phos-dark.webp" aria-label="View Dark Filmic at full size"><img src="/images/projects/phos-dark.webp" width="1440" height="900" loading="lazy" alt="Dark Filmic deepens the shadows under the marquee and softens the color of the sky."></a>
 </figure>
 
-Look at the Shadows slider. It starts at zero and jumps to **+50** when I choose Light Filmic. If I decide to go a little darker under the arches and then change my mind, where should the slider go when I reset it? Back to +50. Zero would undo part of the look I chose.
+I build design systems for a living, so naturally I got hung up on the behavior of a reset button.
 
-That small interaction shaped the editor. Each photo gets its own copy of the look's settings. The sliders show the values that actually produced the picture, and each group of controls remembers where it started.
+If you select **Light Filmic**, you'll see that Shadows goes from 0 to +50. Let's say I play around with that slider for a bit and decide I liked it better the way it was. I'd be pretty annoyed if I hit Reset and it went back to 0. I liked it at +50!
 
-## Why the lights turned cyan
+So each time I apply a preset, phos uses those values as the new defaults for that photo.
 
-I used Rust to unpack the RAW file and WebGPU to keep the photo on the graphics processor while I edit. To check my work, I ran the same calculations on the CPU and compared the two pictures. They agreed beautifully. They also shared the same mistake.
+## And the masking?
 
-In a street photo I took at night, some of the Christmas lights were bright enough to overwhelm the sensor. My code rebuilt those highlights as a neutral gray. Then the next step adjusted the colors for the look I'd picked, taking those carefully neutral lights straight to cyan.
+See the people standing in the shade under the marquee? The white walls of the theater are already plenty bright. In phos I can draw an oval right over the folks standing there, soften the edges and bring up the exposure just in that spot.
 
-I worked backward. Given the color adjustments about to happen, what color would have to go in for white to come out? I calculated that once when the look loaded and used it to rebuild the highlights. The garland came out white.
-
-The average color error barely moved. The lights occupied so few pixels that the number almost missed the first thing I saw. I started comparing full-resolution renders against darktable one processing step at a time, with a night street, a hazy city in daylight, and an overcast park. Each photograph caught something the others let through.
-
-## What survives a backup
-
-For the theater shot, phos writes a small file called `DSC04963.ARW.phos.json` beside the original. It holds my rating, the look I picked, and the adjustments I made afterward.
-
-That gave me a simple test. Throw away the thumbnail cache and rebuild the library from the folder. If I gave the photo five stars and dialed the shadows back to +35, both decisions should still be there. Those are the parts of the photograph the camera can't give me a second time.
+Which is all I wanted to do in the first place.
