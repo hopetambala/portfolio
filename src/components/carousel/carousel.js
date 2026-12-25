@@ -1,6 +1,6 @@
 import React from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Pagination, Navigation } from "swiper";
+import { Pagination, Navigation } from "swiper/modules";
 
 import "swiper/css";
 import "swiper/css/pagination";
@@ -11,11 +11,10 @@ export const Carousel = ({ items }) => {
   return (
     <Swiper
       navigation={true}
-      draggable={true}
       pagination={true}
       modules={[Navigation, Pagination]}
     >
-      {items && items.map((item, i) => <SwiperSlide>{item}</SwiperSlide>)}
+      {React.Children.map(items, (item) => <SwiperSlide>{item}</SwiperSlide>)}
     </Swiper>
   );
 };
