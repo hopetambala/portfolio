@@ -15,42 +15,46 @@ image: /images/projects/puente-collect-preview.webp
 imageStill: /images/projects/puente-collect-still.webp
 imageAlt: Puente Collect saving a form offline, showing a record waiting to sync, and confirming the queue is clear.
 description: >-
-  Community health workers in the Dominican Republic can record a home
-  visit offline and see which forms still need to sync.
+  I used to go through paper health records by candlelight in the
+  Dominican Republic. A good bit of why I became an engineer started there.
 tech:
   - React Native
   - Expo
   - Parse
 ---
 
-On a home visit, a community health worker can finish an interview and walk out the door long before their phone gets a signal. For a while, that phone holds the only copy of the visit.
+I attribute a pretty significant portion of my career as a software engineer to the time I spent as a Peace Corps volunteer in the Dominican Republic.
 
-I built **Puente Collect** for Puente Desarrollo Internacional, a nonprofit I co-founded in the Dominican Republic. Our field teams used to record household conditions, resident information, and health surveys on paper. With paper, you knew exactly who had the form. On a phone, the word “saved” could mean two different things.
+There's something about going through paper health records by candlelight that really makes you appreciate the conveniences of modern technology. Electricity, for starters.
 
-## At the door
+I co-founded [Puente Desarrollo Internacional](https://www.puente-dr.org/) to help identify and respond to health needs in communities like the one I lived in. **Puente Collect** is the mobile app I built for the folks going door to door interviewing families, documenting their living conditions and collecting health information.
 
-A field worker can switch between Spanish, Haitian Creole, and English during setup. I made the welcome screens change language as soon as someone taps a choice, so they can read the rest of the instructions in that language.
+## A little bit of context regarding my access to the internet
 
-A new resident record starts with consent. Once the resident agrees, the worker can link them to an existing household and add the forms for that visit. If the phone loses signal, a banner tells the worker the forms will stay on the device until they can sync.
+When Carly and I first started dating, I'd walk up hills around my volunteer site waving my phone in the air trying to get enough of a signal to talk to her. I was pretty motivated to make that phone call.
+
+It'd be a little ridiculous of me to ask somebody to do that every time they finished filling out a form.
+
+So you can conduct an entire interview offline. You can also switch between Spanish, Haitian Creole and English, starting with the very first screen you see when you open the app.
 
 ![Language selection with the interface already switched to Haitian Creole](/images/projects/puente-collect-language-switch.png)
 ![An offline banner above the resident form explaining how the phone will save it](/images/projects/puente-offline.webp)
 
-## When one of two records makes it
+## A newfound appreciation for paper
 
-I wrote a test that sent two household records together. I deliberately put text into a latitude field on one of them. The server saved the valid record, refused the other, and reported success for the batch.
+If I interviewed two families and handed you one sheet of paper, you'd probably ask me where the other one was.
 
-The phone took that as permission to clear both records. The worker could have seen an empty queue while one household was still missing from the database.
+While testing our sync functionality, I sent two household records to the server. I intentionally put some text where the latitude was supposed to go in one of them. The server saved the valid record, rejected the other one and told the phone the request was successful.
 
-I changed the server to report partial failures and the phone to clear only the records it could confirm had arrived. I also gave follow-up forms a stable ID when they're saved offline. If a connection drops after the server saves a form but before the phone gets an answer, the next attempt carries the same ID so the server can recognize it.
+The phone, having done exactly what I'd told it to do, cleared both records from the queue.
 
-## What the field worker sees
-
-The Offline Sync screen lists what's still on the phone and gives the worker a way to retry. I wanted someone finishing a day of visits to be able to answer a simple question before heading home. Is there anything left to send?
+I changed the API to report what happened to each individual record. Now the app hangs on to a form until the server confirms it's received that particular form. You can see what still needs to go through and retry it when you have service.
 
 ![One sample resident form waiting to sync, with a Retry button](/images/projects/puente-waiting.webp)
 ![The Offline Sync screen after the last queued record has gone through](/images/projects/puente-synced.webp)
 
-## On the next visit
+There are also a number of things people can do in the app now that previously required a phone call to me. Finding a record and correcting a spelling mistake, for example.
 
-A spelling correction used to mean a phone call to me. I built Find Records so a worker can look up the resident, correct the original entry, and check its history. The next person who visits can pick up the same record instead of starting a second one for the same person.
+As much as I enjoy hearing from people, I'm particularly happy about that last one.
+
+If you're interested in what we do with all of this information once we have it, I wrote about that over on [Puente Manage](/puente-manage/).

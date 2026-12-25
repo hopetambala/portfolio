@@ -7,6 +7,7 @@ categories:
 role: "Frontend Engineer"
 date: "2020-06-01"
 selectedProject: false
+active: false
 links: {}
 ---
 

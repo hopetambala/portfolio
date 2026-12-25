@@ -9,25 +9,36 @@ date: '2026-10-01'
 selectedProject: false
 image: /images/projects/hearth.gif
 description: >-
-  A family task manager for iPhone and Mac. Pick a recipe and Hearth adds
-  the ingredients to a shared grocery list and puts the shopping on someone's
-  to-do list.
+  I wanted to pick out a few recipes for the week and have somebody
+  else figure out how much butter we needed to buy. I wrote some software to do it.
 tech:
   - SwiftUI
   - SwiftData
   - Supabase
 ---
 
-If I'm making pie dough and you're making chocolate chip cookies, we both need butter. Whoever gets to the store needs to know how much to buy.
+I really enjoy baking. I also really enjoy building software. Up until relatively recently, these two hobbies of mine had very little to do with one another.
 
-I built **Hearth** around that handoff. It opens to the family's tasks, with the Kitchen on one side and Groceries on the other. Pick a recipe, adjust the number of servings, and add it to the list. Hearth groups the ingredients by aisle and lets you assign the shopping to someone in the household.
+Then I started thinking about how recipes, grocery lists and the various things we have to get done around the house are all pretty intimately related.
 
-## Two recipes, one errand
+If I'm making a pie, I need to know whether or not we have butter. If we don't, I need to add butter to our grocery list. And at some point one of us has to actually go to the grocery store.
 
-Say the pie dough calls for a cup of butter and the cookies need another four tablespoons. Hearth converts both amounts to the same unit and adds them together. If one recipe gives a weight and the other gives a volume, it keeps them separate. A cup of flour and a cup of butter weigh different amounts.
+I built **Hearth** so we could pick out recipes, add the ingredients to a shared grocery list and decide who's going shopping. We can do all of this from our phones or our Macs.
 
-I used a single Postgres transaction in Supabase to update the list and create or reopen the **Buy Groceries** task. That keeps the ingredients and the errand together, even when two people add recipes at the same time.
+Incidentally, if Carly and I both add a recipe at the same time, I'd still like to make one trip to the grocery store. I use a single Postgres transaction in Supabase to update the grocery list and either create or reopen the same “Buy Groceries” task.
 
-## Back in the kitchen
+## I spent an inordinate amount of time thinking about butter.
 
-Once you're cooking, the useful amount is the one you need for the step you're on. I designed Cook Mode to show one step at a time, with the amounts and timers right there. The screen stays awake so you can keep floury hands off your phone.
+Let's say I need a cup of butter for the pie dough and another four tablespoons for some chocolate chip cookies. It'd be nice if the grocery list just told me I needed a cup and a quarter of butter.
+
+Pretty straightforward. Now one of my recipes calls for 250 grams of flour and the other calls for a cup. How much flour do I need?
+
+For those of you who bake, you can probably appreciate the number of follow-up questions I could ask about that cup of flour.
+
+So I wrote the logic to combine quantities when I can reliably convert between the units. In the case of the flour, I leave both measurements on the list.
+
+## A small quality-of-life improvement
+
+I can't tell you how much I appreciate having the amount of an ingredient in the step that calls for it. Especially after I've started working the butter into the flour with my hands and the ingredient list is all the way at the top of the page.
+
+I put the measurements and timers directly in each step in Cook Mode. I also keep the screen from going to sleep so I can keep my flour-covered hands off my phone.

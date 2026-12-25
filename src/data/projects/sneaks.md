@@ -14,37 +14,39 @@ image: /images/projects/sneaks-preview.webp
 imageStill: /images/projects/sneaks-still.webp
 imageAlt: The Sneaks share page showing Hope’s cover pair, the collection grid, and the brand filter.
 description: >-
-  Choose a cover pair, arrange the rest, and share your sneaker collection
-  with one link. What you paid stays private.
+  I built an app for sneaker collectors and learned pretty quickly that
+  I had a lot more interest in calculating cost per wear than they did.
 tech:
   - React Native
   - Next.js
   - Supabase
 ---
 
-I used to show collectors how much each pair of sneakers cost them per wear. Several people told me, independently, that the number felt judgmental. They also didn't care what it was.
+At one point in the development of **SNEAKS**, I thought it'd be pretty cool to calculate how much each pair of sneakers cost you every time you wore them.
 
-That was a useful answer. A pair you wore once might be the first thing you show a friend. My screen made it look like a bad purchase.
+Apparently, the people buying the sneakers were significantly less interested in this information than I was.
 
-I took cost per wear out of **Sneaks** and eventually removed the wear counter too. The question I designed around next was much closer to the way people actually talk about sneakers. If someone asked to see your collection, which pair would you show them first?
+A few people independently told me that they felt like the app was judging them. Which, in hindsight, is fair. If you bought a pair of sneakers to wear at your wedding and only wore them once, here I am reminding you of the full purchase price every time you open the app.
 
-## Choosing the cover
+I got rid of cost per wear. Eventually I got rid of the wear counter altogether.
 
-The first version of the public page put the newest addition at the top. Catch up on logging a few old pairs and suddenly the last box you opened was the first thing everyone saw.
+## Let me see your collection.
 
-I built an Arrange screen on the iPhone. You can pick a cover pair, drag the rest into order, and hide anything you want to keep off the page. The link stays the same when you rearrange the collection. A friend can open it in a browser and filter by brand, size, or whether you still have the box.
+If I asked you to show me your sneakers, which pair would you pull out first?
+
+In the first iteration of the website, the answer to that question was whichever pair you happened to have entered into the app last. So if you spent an afternoon going through a bunch of old shoeboxes, congratulations, the contents of the last box were now prominently featured on your page.
+
+I built an Arrange screen in the iPhone app where you can pick a cover pair, move the rest of your sneakers around and decide which ones you'd like to share. You can send somebody a link to your collection and they can peruse it without having to download the app.
 
 ![The public collection opening on an orange and teal Nike Dunk Low SB](/images/projects/sneaks-cover.webp)
 ![The same collection arranged in a two-column photo grid](/images/projects/sneaks-pairs.webp)
 
-## Two places to write about a pair
+## A little bit about that wedding example
 
-A shoebox already tells you the model, colorway, and size. It can't tell you that these were the shoes you wore to your wedding.
+I'd be much more interested in hearing about you getting married in those sneakers than I would be in knowing how much you paid for them.
 
-I added a Story field for the part you want someone else to read. If the cover pair has a story, it opens the page. I kept Notes separate because people had been using that space for things like a target price. Turning the old notes into captions would have published things people wrote in private.
+I already had a Notes field associated with each pair. It would've been relatively easy to display those notes underneath the pictures on the website. It also would've been a pretty terrible thing to do to somebody who'd been using that field to jot down how much they'd be willing to pay for a pair of shoes.
 
-## What the link can see
+So I added a separate Story field. I also limited what the Next.js site can request from Supabase. The public page gets the pairs you chose, in the order you chose, along with the stories you wrote for them. Your notes and purchase history stay private.
 
-The iPhone app is built in React Native and the public page in Next.js. Both read from Supabase. I gave the website a narrower view of the collection. It sends a share code and gets back the pairs the owner chose to show, in their chosen order. The response leaves out purchase prices, where the shoes came from, and private notes.
-
-That distinction also applies to the wishlist. A friend can see which pair you're looking for. How much you're willing to pay for it stays with you.
+You can even share your wishlist. How much you're willing to pay is between you and whoever's selling you the shoes.

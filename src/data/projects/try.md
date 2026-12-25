@@ -14,39 +14,43 @@ image: /images/projects/try-preview.webp
 imageStill: /images/projects/try-still.webp
 imageAlt: Try on Apple Watch showing a warm-up, a run interval workout, and a race rehearsal.
 description: >-
-  Two taps to pick up the pace, one to ease off. Try coaches you through
-  a first triathlon from your Apple Watch.
+  I built an Apple Watch app to coach you through your first triathlon.
+  A good bit of the coaching involves tapping you on the wrist.
 tech:
   - SwiftUI
   - watchOS
   - HealthKit
 ---
 
-The easiest tap to miss was the one that mattered most. At the end of a run, the watch would give a little tap to say the workout was over. Sometimes Apple's activity rings closed at the same moment. Between that second alert and the motion of running, athletes missed the finish.
+There's something inherently interesting to me about an application that you should be able to use without ever really looking at it.
 
-I built **Try** to coach someone through their first Sprint or Olympic triathlon. The whole idea was that you could leave your phone at home and follow a workout by feel. That meant I had to make the finish feel different from the start of another interval.
+I mean, ideally, if you're swimming, biking or running, you have a few other things you should probably be paying attention to.
 
-## What a tap means
+I built **Try** for somebody who's interested in doing their first triathlon and hasn't quite convinced themselves they can do one yet. Hence the name.
 
-Two rising taps mean it's time to work. One falling tap means ease off. I gave the finish the longest pattern in the app, five beats ending with the strongest tap the watch can give. You only feel it once per workout.
+## How do I tell you to run faster?
 
-I also had to decide when the watch should stay quiet. Two cues too close together can feel like a single instruction. Try spaces them out and lets the finish override the usual wait. I wrote the rules that space those cues out in Swift so I could test the timing without running a workout for every change.
+If I were running alongside you, I could just tell you. For the sake of this example, we're going to make the very generous assumption that I'm keeping up with you.
+
+I wanted to see how much of that coaching I could do through the haptic feedback on an Apple Watch. Two taps that get progressively stronger mean pick up the pace. If you feel a tap that trails off, you can ease up a bit. You can leave your phone at home and listen to your music uninterrupted.
 
 ![Try during a warm-up, with time remaining and heart rate on the watch face](/images/projects/try-watch.jpg)
 
-## What belongs on the phone
+What I hadn't accounted for was that around the time you finish exercising there's a pretty good chance you'll close one of your activity rings. And how does Apple congratulate you on closing a ring?
 
-On the watch, you see the interval, the time left, and your heart rate. On the iPhone, you can look ahead and ask why the plan gets easier in week four, or what you'd give up by swapping a swim for a ride.
+It taps you on the wrist.
 
-The plans run twelve weeks for a Sprint and sixteen for an Olympic. Both work toward the first time you get off the bike and immediately start running. Once you've tried that transition in training, Try walks you through the order of events on race morning, including what happens between sports.
+People were missing the cue that they were done running. So I gave the end of the workout its own sequence of five beats, saved the strongest tap for last and made sure nothing else in Try used that pattern.
+
+## What happens if I miss a couple weeks?
+
+I put together a 12-week training plan for a Sprint triathlon and a 16-week plan for an Olympic distance triathlon. On your phone you can look through the workouts, see why you're taking it a little easier in week four and get an idea of what to expect on race day.
 
 ![A lighter fourth week in the Sprint plan](/images/projects/try-week.webp)
 ![A race-day walkthrough with the swim, bike, and transitions in order](/images/projects/try-race.webp)
 
-## Coming back after a lost week
+Let's say you get through the first four weeks of training, life happens and you don't work out at all for the next two. Your race is still on the same day. Picking up where you left off is going to make for a pretty interesting race week.
 
-Say you miss weeks five and six. Race day hasn't moved, but week seven assumes you did two weeks of training that never happened.
+I wrote the scheduling logic in Swift so that when you come back, you can keep the days you'd set aside to train. For that first week back, I take out the hard intervals and cut the volume down to about 70% of what was originally scheduled. The following week you're back up to about 85%.
 
-I made Try keep the familiar training days and change the work on them. After a two-week break, the first week back drops the hard intervals and aims for about 70% of the planned volume. The second steps up to 85%. The missed workouts stay in the past.
-
-The watch records sessions with HealthKit. The plan and workout history stay on your devices, so the next time you open Try, you can go straight to today's session.
+And no, you don't owe me two weeks' worth of workouts.

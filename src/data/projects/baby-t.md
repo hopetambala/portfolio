@@ -10,10 +10,20 @@ selectedProject: false
 links:
   live: 'https://baby.hopeandcarly.com/'
 image: /images/projects/baby-t.gif
-description: 'A personal website, a labor of love, built just because.'
+description: >-
+  I built our wedding website. A few years later, Carly and I had
+  some more news to share!
 tech:
-  - Next.js
+  - Gatsby
   - Supabase
 ---
 
-A birth announcement website for Baby T. Built to share the news and connect with friends and family, featuring a countdown to the due date, a live guestbook backed by Supabase, and links to the registry and meal train.
+Carly and I were having a baby!
+
+And seeing as though I'd already built us a [wedding website](/hope-and-carly/), I figured it'd be pretty inconsiderate of me to leave our child out of the family tradition.
+
+We put together a little site so our friends and family could count down the days with us, peruse our registry and look at pictures of Carly. For reference, there's an entire section of the website appropriately titled “Cute Baby Bump Pics.”
+
+I also built a guestbook where people could leave us advice, words of encouragement or, if they felt we needed it, a pep talk. I used Supabase to save the notes and set it up so we'd get an email whenever somebody wrote to us.
+
+The part I love about having those notes is that one day we'll be able to show our daughter how excited people were to meet her before she'd even gotten here.

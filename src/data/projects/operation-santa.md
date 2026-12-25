@@ -12,8 +12,8 @@ links:
   github: 'https://github.com/hopetambala/operation-santa'
 image: /images/projects/operation-santa.gif
 description: >-
-  I built the desktop app that helps the Pasadena Jaycees review letters to
-  Santa, match gifts to families, and coordinate Christmas Eve visits.
+  I built the software the Pasadena Jaycees use to organize Christmas Eve.
+  At some point this involved figuring out how to pack Santa's trunk.
 tech:
   - Tauri
   - React
@@ -21,40 +21,38 @@ tech:
   - Rust
 ---
 
-Since 1934, the [Pasadena Jaycees](https://pasadenajaycees.org/operation-santa/) have been answering children's letters to Santa with a visit on Christmas Eve. Hundreds of volunteers collect toys, pack gifts, and dress up as Santa, Mrs. Claus, and elves to deliver them.
+I don't think I fully appreciated the amount of logistical planning that goes into being Santa Claus until I started building software for him.
 
-I built **Operation Santa**, a desktop app for Mac and Windows that helps the Jaycees run the entire season, from the first family sign-up through Christmas Eve dispatch.
+For a little bit of context, the [Pasadena Jaycees](https://pasadenajaycees.org/operation-santa/) have been delivering gifts to children on Christmas Eve since 1934. Hundreds of volunteers collect toys, read letters, pack gifts and dress up as Santa, Mrs. Claus and elves to visit families.
 
-A child's letter does three jobs. It tells the committee which toys to look for, tells a volunteer what to pack, and gives Santa something personal to talk about at the door. One of my biggest design decisions was how much of that letter each person should see.
+I built **Operation Santa**, a desktop application for Mac and Windows, to help the Jaycees coordinate all of this. I used Tauri so I could build the interface in React and handle things like encrypting the families' information locally in Rust.
 
-## Keeping up with sign-ups
+## What did you ask Santa for?
 
-Families keep signing up while volunteers are already correcting addresses and reviewing letters. I built an importer that matches each submission by ID, shows coordinators what's changed since the last import, and preserves their edits. They can pull directly from Airtable or drop in a CSV or Excel file.
+Let's say a child writes Santa a letter asking for a soccer ball or a puzzle.
 
-I designed the review screens around the exceptions. The app checks addresses, catches possible duplicate sign-ups, and converts uploaded drawings and documents into printable pages. If a drawing fails to load or a child includes a phone number in a letter, the reviewer sees exactly what needs attention before it goes to print.
+If I'm trying to figure out how many toys we still need to collect, I've got to be pretty particular about that “or.” If I count every toy in every letter, I've just doubled the number of gifts we need for this child.
 
-## Sharing the work without sharing the whole file
+So I built a report that groups requests by age and keeps track of first choices separately from alternatives. The folks sorting toys get a list of what to pull without any of the children's names or addresses. Santa, on the other hand, gets the original letter, drawings and all. It'd be nice if he knew what you wrote him about when he shows up at your house.
 
-I used Tauri to pair a React and TypeScript interface with a Rust backend. The coordinator keeps the season and its backups encrypted on their computer. To split up letter review, they can send a volunteer an encrypted batch of letters and drawings with the families' addresses and contact details left out.
+## Getting Santa around Pasadena
 
-The coordinator can keep working while that batch is out. If two people edit the same letter, the app shows both versions when the volunteer returns it and lets the coordinator decide what to keep.
+When I first started working on the route planner, I was really interested in getting all of our teams back around the same time.
 
-## From wish lists to packed gifts
+Well, in an effort to do that, I had teams driving through each other's neighborhoods. The coordinators pointed this out to me.
 
-Before the first bag gets packed, the committee needs to know where donations fall short. I designed a report that counts toy requests by age group and keeps first choices separate from backups. That way, a child asking for a soccer ball or a puzzle counts once on the shopping list. Sorters get individual wish lists without children's names or addresses.
+I reworked the routing logic to group nearby buildings together first and then balance out the time folks would spend driving and visiting families. In [a simulation I ran with 740 fictional families and 66 teams](https://hopetambala.github.io/operation-santa/routing/how-routes-are-planned/#why-it-works-this-way), the percentage of stops in another team's territory went from **38% to 18%**.
 
-Some families meet Santa at a pickup event before Christmas Eve. I gave that crew its own check-in sheet, RSVP tracking, and matching bag labels so they can start packing days before the delivery routes are final.
+## My favorite part of this application is the order in which it prints things.
 
-## Planning Christmas Eve
+I'm serious.
 
-Coordinators told me the first version of my route planner sent teams through each other's neighborhoods. I'd put too much weight on getting everyone back at the same time. I rewrote it to group nearby buildings first, then balance visit and driving time. In [a simulation with 740 fictional families and 66 teams](https://hopetambala.github.io/operation-santa/routing/how-routes-are-planned/#why-it-works-this-way), the share of stops in another team's territory dropped from **38% to 18%**.
+Each team gets directions, the children's letters and labels for the bags of gifts. If you're Santa, you'd like the first letter you read to be from a child at the first house you're visiting. Makes sense.
 
-Each team gets a printed packet with directions, bag labels, and the children's original letters and drawings. My favorite detail is the print order. Santa reads the letters from the first stop to the last. The packing list runs backward, so the first family's gifts end up on top when the team opens the trunk.
+Now imagine you're the person packing the car. You put that family's gifts in the trunk first, followed by all of the other families' gifts.
 
-## After the packets go out
+Where are the first family's gifts?
 
-I built the print system to remember what was on each page. If a family calls with a last-minute address correction, the coordinator can see which team leads to call and print just the pages that changed.
+Underneath everybody else's gifts. So I print the packing list backwards.
 
-Once the season wraps up, a cleanup tool removes names, addresses, letters, and drawings from the season file and deletes its backups. The Jaycees can still count how many families and children they served without keeping a copy of every child's letter.
-
-I also built a [browser demo and volunteer guides](https://hopetambala.github.io/operation-santa/) so a new volunteer can practice with fictional families before opening a real season file.
+I also put together [a browser demo and some volunteer guides](https://hopetambala.github.io/operation-santa/) if you'd like to take a stab at coordinating Christmas Eve yourself.

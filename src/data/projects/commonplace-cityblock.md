@@ -10,8 +10,8 @@ selectedProject: false
 links:
   live: 'https://commonplace.design'
 description: >-
-  Led design & engineering for the design system powering care-delivery tools in
-  a complex, high-stakes health domain.
+  I went from building tools for care teams at Cityblock to leading
+  design and engineering for Commonplace, the design system we used to build them.
 tech:
   - React/TS
   - GraphQL
@@ -19,6 +19,20 @@ tech:
 image: /images/projects/commonplace-cityblock.gif
 ---
 
-Commonplace is Cityblock Health's design system. I led design and engineering for the system that powers care-delivery tooling used by clinicians and care teams in a complex, high-stakes healthcare environment.
+Prior to leading the design and engineering efforts for **Commonplace**, I was a full-stack engineer on one of Cityblock's care delivery teams. Which, in hindsight, was a pretty advantageous position to be in when I started working on the design system.
 
-That meant pairing closely with design in Figma, building a robust React/TypeScript component library, and wiring it to live data through GraphQL, all while holding a high bar for accessibility and reliability where the stakes are people's health.
+I was building components for the very people whose job I'd previously been doing.
+
+As a product engineer, if I needed to build something for a clinician, one of the first things I'd want to know was whether or not somebody else had already built it. You'd think that'd be a relatively easy question for the person leading the design system to answer.
+
+## “Wait, I thought we already had an accordion?”
+
+I got this reaction from quite a few engineers when I started working on our accordion component.
+
+To be fair, if you went through the product, you could point to quite a few places where you could click on something and expand or collapse a section of content. We had several implementations of what people were calling an accordion. We just hadn't agreed on what an accordion was.
+
+A good bit of my job involved working through these discrepancies with designers in Figma and engineers in React and TypeScript. What behaviors did all of these implementations have in common? What was particular to the experience a team was building? And how much of that did we want to be responsible for maintaining in Commonplace?
+
+Having worked on the care delivery team, I really appreciated getting to see a demo of the accordion being used to organize lengthy sections of a patient's electronic health record. For all the time I'd spent thinking about how people might use this thing, I hadn't even considered that particular use case.
+
+I wrote a little more about [how we went about building the accordion](/creating-accessible-accordion/).

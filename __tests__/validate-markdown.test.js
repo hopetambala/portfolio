@@ -50,6 +50,7 @@ const VALID_CATEGORIES = [
 ];
 
 const INACTIVE_SLUGS = [
+  "adding-a-notes-interface-to-cybersecurity-visualization-data",
   "dlite-web-components",
   "listings-tracker",
   "stakeout",
