@@ -3,18 +3,7 @@ import { graphql, Link } from "gatsby";
 import Layout from "../layout/layout";
 import { WorkCard, CATEGORY_LABELS } from "../work-card/work-card";
 import { useStaggerReveal } from "../../motion";
-
-const CATEGORY_DESCRIPTIONS = {
-  "design-systems":
-    "Open-source design engineering: components, tokens, and tools for building consistent interfaces.",
-  nonprofit:
-    "Technology built for underserved communities: mobile apps and platforms for real-world impact.",
-  apps: "Real products with real users, shipped to the App Store and running in production.",
-  personal: "Personal websites and small builds, made for the love of it.",
-  prototypes:
-    "Weekend experiments, side projects, and fun ideas brought to life.",
-  professional: "Case studies and projects from industry roles.",
-};
+import { CATEGORY_DESCRIPTIONS } from "./descriptions";
 
 export default function CategoryPage({ data, pageContext }) {
   const { category } = pageContext;

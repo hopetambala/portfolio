@@ -34,12 +34,24 @@ const Journal = () => {
       <div className="wrap pagehead ed">
         <span className="kicker">Journal</span>
         <h1 className="display" style={{ marginTop: "0.5rem" }}>
-          Beyond the code.
+          A few pictures I've taken.
         </h1>
         <div className="lead-row">
-          <p className="lede">
-            A photo journal of moments, places, and the world as I see it.
-          </p>
+          <div className="lede">
+            <p>
+              I've had the opportunity to travel to some pretty incredible
+              places, and one of my favorite things to do while traveling is
+              take pictures.
+            </p>
+            <p>
+              One of my least favorite things to do upon returning from said
+              travels is narrow down the number of pictures I'd like to share
+              with people.
+            </p>
+            <p>
+              As evidenced by the Australia album, I'm still working on that.
+            </p>
+          </div>
         </div>
       </div>
 

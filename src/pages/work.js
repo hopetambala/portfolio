@@ -2,6 +2,7 @@ import "../css/_main.css";
 import React, { useMemo, useState } from "react";
 import { useStaticQuery, graphql, navigate } from "gatsby";
 import Layout from "../components/layout/layout";
+import { CATEGORY_DESCRIPTIONS } from "../components/category-page/descriptions";
 import { WorkCard } from "../components/work-card/work-card";
 
 const CATEGORIES = [
@@ -89,15 +90,28 @@ const WorkPage = ({ pageContext = {} }) => {
   return (
     <Layout>
       <div className="wrap pagehead">
-        <span className="kicker">Selected work</span>
+        <span className="kicker">Work</span>
         <h1 className="display" style={{ marginTop: "0.5rem" }}>
-          Everything I've shipped.
+          Things I've worked on.
         </h1>
         <div className="lead-row">
-          <p className="lede">
-            Design systems, nonprofit tools, apps on the App Store, and weekend
-            prototypes. A working archive of the things I've built.
-          </p>
+          <div className="lede" aria-live="polite">
+            {active === "all" ? (
+              <>
+                <p>
+                  If you're interested in what I do for a living, I'd start with
+                  Etsy and Cityblock. If you're interested in how I got into
+                  software engineering in the first place, I'd start with Puente.
+                </p>
+                <p>
+                  If you're interested in how I met my wife, that's also on here
+                  for some reason.
+                </p>
+              </>
+            ) : (
+              <p>{CATEGORY_DESCRIPTIONS[active]}</p>
+            )}
+          </div>
         </div>
       </div>
 
