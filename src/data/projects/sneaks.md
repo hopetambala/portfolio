@@ -14,23 +14,14 @@ image: /images/projects/sneaks-preview.mp4
 imageStill: /images/projects/sneaks-still.webp
 imageAlt: Five pairs from my collection. The New Balance 9060s flip over to tell the story of buying matching sneakers with Carly.
 description: >-
-  I built an app for sneaker collectors and learned pretty quickly that
-  I had a lot more interest in calculating cost per wear than they did.
+  I just wanted a no-frills collection tracker for all my sneakers. So I built one.
 tech:
   - React Native
   - Next.js
   - Supabase
 ---
 
-At one point in the development of **SNEAKS**, I thought it'd be pretty cool to calculate how much each pair of sneakers cost you every time you wore them.
-
-Apparently, the people buying the sneakers were significantly less interested in this information than I was.
-
-A few people independently told me that they felt like the app was judging them. Which, in hindsight, is fair. If you bought a pair of sneakers to wear at your wedding and only wore them once, here I am reminding you of the full purchase price every time you open the app.
-
-I got rid of cost per wear. Eventually I got rid of the wear counter altogether.
-
-## Let me see your collection.
+I built **SNEAKS** because I wanted a no-frills way to keep track of all my sneakers. Where I got a little particular was in how I wanted to show them to you.
 
 If I asked you to show me your sneakers, which pair would you pull out first?
 
@@ -41,9 +32,9 @@ I built an Arrange screen in the iPhone app where you can pick a cover pair, mov
 ![The public collection opening on an orange and teal Nike Dunk Low SB](/images/projects/sneaks-cover.webp)
 ![The same collection arranged in a two-column photo grid](/images/projects/sneaks-pairs.webp)
 
-## A little bit about that wedding example
+## A little bit about my New Balances
 
-I'd be much more interested in hearing about you getting married in those sneakers than I would be in knowing how much you paid for them.
+Carly and I bought matching New Balance 9060s. That's the kind of thing I'd want to tell you about a pair of sneakers.
 
 I already had a Notes field associated with each pair. It would've been relatively easy to display those notes underneath the pictures on the website. It also would've been a pretty terrible thing to do to somebody who'd been using that field to jot down how much they'd be willing to pay for a pair of shoes.
 

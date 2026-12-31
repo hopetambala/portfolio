@@ -67,6 +67,8 @@ const WorkPage = ({ pageContext = {} }) => {
       const group = projects.filter((p) => p.frontmatter.category === cat);
       out.push(...orderForCategory(group, cat));
     }
+    const commonplace = out.findIndex((p) => p.frontmatter.slug === "commonplace-cityblock");
+    if (commonplace !== -1) out.push(...out.splice(commonplace, 1));
     return out;
   }, [projects]);
 

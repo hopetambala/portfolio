@@ -140,8 +140,7 @@ const Home = () => {
           <p className="lede">
             Hey, I'm Hope! I'm a senior software engineer at Etsy, co-founder of
             a tech nonprofit and an avid photographer. I've spent over a decade
-            building software for mobile and web, both professionally and for my
-            own amusement.
+            building software for mobile and web, both professionally and for fun &lt;3
           </p>
           <div className="btn-row">
             <Link className="btn btn-primary" to="/work">

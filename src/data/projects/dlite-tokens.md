@@ -13,7 +13,7 @@ links:
   live: 'https://hopetambala.github.io/style-dictionary-dlite'
 image: /images/projects/dlite-tokens.gif
 description: >-
-  I build design systems at work and, apparently, in my spare time.
+  I build design systems at work and in my free time for fun projects!
   You can play around with this one right here on my website.
 tech:
   - Style Dictionary

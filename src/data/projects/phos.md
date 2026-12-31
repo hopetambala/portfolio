@@ -17,8 +17,9 @@ comparison:
   before: /images/projects/phos-before.webp
   after: /images/projects/phos-after.webp
 description: >-
-  All I wanted to do was brighten up somebody's face without brightening up
-  the entire picture. I ended up building a RAW photo editor for my Mac.
+  I realized that RAW editors that existed in the ether were way too hard to use!
+  I don't need to throw the whole kitchen sink to brighten up the picture a little
+  bit. But I ended up building a RAW photo editor for my Mac.
 tech:
   - Electron
   - Rust

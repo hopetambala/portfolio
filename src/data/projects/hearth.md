@@ -11,8 +11,10 @@ image: /images/projects/hearth-preview.mp4
 imageStill: /images/projects/hearth-still.webp
 imageAlt: Hearth adds 4½ cups of flour for focaccia and 1½ for a skillet cookie to one grocery list as 6 cups.
 description: >-
-  I wanted to pick out a few recipes for the week and have somebody
-  else figure out how much butter we needed to buy. I wrote some software to do it.
+  I wanted to build an app to help me bake for my growing family and manage
+  things around the house. It started with me picking out a few recipes for
+  the week and wanting somebody else to figure out how much butter we needed
+  to buy. So I wrote some software to do it.
 tech:
   - SwiftUI
   - SwiftData
