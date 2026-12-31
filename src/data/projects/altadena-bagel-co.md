@@ -4,7 +4,7 @@ slug: altadena-bagel-co
 category: personal
 categories:
   - personal
-role: Full-Stack Engineer
+role: Baker and Full-Stack Engineer
 date: '2026-12-11'
 selectedProject: false
 links:

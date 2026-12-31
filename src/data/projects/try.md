@@ -1,5 +1,5 @@
 ---
-title: Try — Your Triathlon Coach
+title: Try - Your Triathlon Coach
 slug: try
 category: apps
 categories:

@@ -17,9 +17,11 @@ comparison:
   before: /images/projects/phos-before.webp
   after: /images/projects/phos-after.webp
 description: >-
-  I realized that RAW editors that existed in the ether were way too hard to use!
-  I don't need to throw the whole kitchen sink to brighten up the picture a little
-  bit. But I ended up building a RAW photo editor for my Mac.
+  I didn't think I needed the whole kitchen sink just to brighten up a picture.
+  But I did want the power of a RAW photo editor with controls that made sense
+  to me. So I built one with a rendering engine written in Rust. The best part?
+  The library works a lot like Apple Photos, and it's been great for keeping
+  my photos organized.
 tech:
   - Electron
   - Rust
