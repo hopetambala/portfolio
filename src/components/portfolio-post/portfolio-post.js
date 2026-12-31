@@ -6,7 +6,7 @@ import PhotoComparison from "./photo-comparison";
 import { useScrollReveal } from "../../motion";
 
 const CATEGORY_LABELS = {
-  "design-systems": "Design Systems",
+  "design-systems": "Design Tech and Systems",
   nonprofit: "Nonprofit Engineering",
   apps: "Apps",
   personal: "Personal Websites",

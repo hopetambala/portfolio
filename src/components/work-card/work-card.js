@@ -3,7 +3,7 @@ import { Link } from "gatsby";
 import ProjectImage from "../project-image";
 
 export const CATEGORY_LABELS = {
-  "design-systems": "Design Systems",
+  "design-systems": "Design Tech and Systems",
   nonprofit: "Nonprofit",
   apps: "Apps",
   personal: "Personal Websites",
