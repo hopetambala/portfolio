@@ -6,7 +6,6 @@
 @import "./editorial.css";
 
 html {
-  scroll-behavior: smooth;
   margin: 0;
   box-sizing: border-box;
   -webkit-text-size-adjust: 100%;

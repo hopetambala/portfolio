@@ -82,7 +82,7 @@ const AboutPage = () => {
       {/* 2. Portrait + why */}
       <section className="wrap ed-section ed-section--border ed">
         <div ref={storyRef} className="scroll-reveal splitC">
-          <div className="media" style={{ aspectRatio: "4 / 5" }}>
+          <div className="media portrait" style={{ aspectRatio: "4 / 5" }}>
             <img src="/images/about/personal.jpeg" alt="Hope Tambala" />
           </div>
           <div>

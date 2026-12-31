@@ -1,0 +1,20 @@
+// Shared by the homepage list, Work filters and category pages.
+export const projectMotion = {
+  "collage-etsy": "blocks",
+  "dlite-tokens": "palette",
+  construct: "blocks",
+  "commonplace-cityblock": "palette",
+  "puente-collect": "network",
+  "puente-manage": "network",
+  "operation-santa": "network",
+  try: "watch",
+  sneaks: "sneaker",
+  hablalora: "chat",
+  phos: "palette",
+  hearth: "watch",
+  "altadena-bagel-co": "watch",
+  "hope-and-carly": "chat",
+  "baby-t": "chat",
+  "adding-a-high-usage-organism-to-a-design-system": "blocks",
+  "creating-accessible-accordion": "blocks",
+};

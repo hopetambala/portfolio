@@ -84,7 +84,7 @@ export default function Post({ data }) {
         </header>
 
         {image && (
-          <div ref={heroRef} className="scroll-reveal posthero">
+          <div ref={heroRef} data-detail={frontmatter.slug} className="scroll-reveal posthero">
             {comparison ? (
               <PhotoComparison {...comparison} alt={frontmatter.imageAlt} />
             ) : (

@@ -1,0 +1,50 @@
+.project-mark {
+  width: clamp(3.25rem, 6vw, 5rem);
+  color: var(--fg);
+  overflow: visible;
+}
+.swatch-leaf {
+  transform-origin: 36px 49px;
+  transform: rotate(var(--angle));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .project-motion:is(:hover, :focus-within) .project-mark > *,
+  .project-mark.in-view > * {
+    animation-name: var(--mark-motion, none);
+    animation-duration: 560ms;
+    animation-timing-function: var(--mark-easing, cubic-bezier(.2,.85,.25,1.2));
+    animation-delay: var(--delay, 0ms);
+    animation-fill-mode: backwards;
+  }
+  .swatch-leaf { --mark-motion: fan; }
+  .network-edge {
+    stroke-dasharray: 1;
+    --mark-motion: trace-network;
+    --mark-easing: ease-out;
+  }
+  .stack-block { --mark-motion: snap-block; }
+  .watch-dial {
+    transform-origin: center;
+    --mark-motion: wind-watch;
+  }
+  .running-shoe {
+    transform-origin: 80% 70%;
+    --mark-motion: stride;
+  }
+  .chat-question, .chat-answer {
+    transform-box: fill-box;
+    transform-origin: bottom center;
+    --mark-motion: reply;
+  }
+  .chat-answer { --delay: 130ms; }
+}
+@keyframes fan { from { transform: rotate(0); } }
+@keyframes trace-network { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes snap-block { from { transform: translate(var(--dx), -12px) rotate(-9deg); } }
+@keyframes wind-watch { from { transform: rotate(-160deg); } }
+@keyframes stride {
+  0% { transform: translateX(-12px) rotate(-6deg); }
+  45% { transform: translateX(3px) rotate(16deg); }
+  100% { transform: none; }
+}
+@keyframes reply { from { transform: scale(.25); } }

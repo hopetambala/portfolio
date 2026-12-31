@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "gatsby";
 import ProjectImage from "../project-image";
+import { ProjectMark } from "../project-mark/project-mark";
 
 export const CATEGORY_LABELS = {
   "design-systems": "Design Tech and Systems",
@@ -34,8 +35,8 @@ export const WorkCard = ({ node }) => {
   const fm = node.frontmatter;
   const go = primaryLink(fm.links);
   return (
-    <article className="wcard" data-category={fm.category}>
-      <Link to={`/${fm.slug}`} className="wcard-media" aria-hidden="true" tabIndex={-1}>
+    <article className="wcard project-motion" data-category={fm.category}>
+      <Link to={`/${fm.slug}`} className="wcard-media" data-preview={fm.slug} aria-hidden="true" tabIndex={-1}>
         <div className="media">
           {fm.image && <ProjectImage image={fm.image} imageStill={fm.imageStill} />}
           {fm.category !== "apps" && !fm.links?.appstore && (
@@ -43,10 +44,15 @@ export const WorkCard = ({ node }) => {
           )}
         </div>
       </Link>
-      <span className="wcard-cat">{CATEGORY_LABELS[fm.category] || fm.category}</span>
-      <h3>
-        <Link to={`/${fm.slug}`}>{fm.title}</Link>
-      </h3>
+      <div className="wcard-heading">
+        <div>
+          <span className="wcard-cat">{CATEGORY_LABELS[fm.category] || fm.category}</span>
+          <h3>
+            <Link to={`/${fm.slug}`}>{fm.title}</Link>
+          </h3>
+        </div>
+        <ProjectMark slug={fm.slug} />
+      </div>
       {fm.description && <p>{fm.description}</p>}
       <div className="wcard-foot">
         <div className="wcard-tags">

@@ -1,4 +1,5 @@
 import React, { useState, useCallback, useEffect, useRef } from "react";
+import { flushSync } from "react-dom";
 import { Link } from "gatsby";
 import Layout from "../layout/layout";
 import * as styles from "./journal-post.module.css";
@@ -23,6 +24,7 @@ export default function JournalPost({ pageContext }) {
       ? [
           {
             url: mainImageUrl,
+            size: post.mainImage?.size,
             alt: post.mainImage?.alt || post.title,
             caption: formatExif(post.mainImage?.exif),
           },
@@ -30,13 +32,29 @@ export default function JournalPost({ pageContext }) {
       : []),
     ...galleryImages.map((img) => ({
       url: img.url,
+      size: img.size,
       alt: post.title,
       caption: formatExif(img.exif),
     })),
   ];
 
-  const openLightbox = (index) => setLightboxIndex(index);
-  const closeLightbox = () => setLightboxIndex(null);
+  const changeLightbox = useCallback((index) => {
+    const thumb = document.querySelector(`[data-photo="${index ?? lightboxIndex}"] img`);
+    if (!thumb || !document.startViewTransition ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setLightboxIndex(index);
+      return;
+    }
+    const opening = index !== null;
+    if (opening) thumb.style.viewTransitionName = "journal-photo";
+    const transition = document.startViewTransition(() => {
+      thumb.style.viewTransitionName = opening ? "" : "journal-photo";
+      flushSync(() => setLightboxIndex(index));
+    });
+    transition.finished.finally(() => { thumb.style.viewTransitionName = ""; });
+  }, [lightboxIndex]);
+  const openLightbox = changeLightbox;
+  const closeLightbox = useCallback(() => changeLightbox(null), [changeLightbox]);
 
   const goNext = useCallback(() => {
     if (lightboxIndex !== null) {
@@ -61,7 +79,7 @@ export default function JournalPost({ pageContext }) {
     };
     window.addEventListener("keydown", handleKey);
     return () => window.removeEventListener("keydown", handleKey);
-  }, [lightboxIndex, goNext, goPrev]);
+  }, [lightboxIndex, goNext, goPrev, closeLightbox]);
 
   return (
     <Layout>
@@ -96,6 +114,11 @@ export default function JournalPost({ pageContext }) {
             <button
               type="button"
               className="posthero"
+              data-detail={`journal/${post.slug}`}
+              style={post.mainImage?.size?.width && post.mainImage.size.height ? {
+                aspectRatio: `${post.mainImage.size.width} / ${post.mainImage.size.height}`,
+              } : undefined}
+              data-photo={0}
               onClick={() => openLightbox(0)}
               aria-label="Open photo"
             >
@@ -128,6 +151,7 @@ export default function JournalPost({ pageContext }) {
                   <button
                     type="button"
                     className="media"
+                    data-photo={index}
                     onClick={() => openLightbox(index)}
                     aria-label={`Open photo ${index + 1}`}
                   >
@@ -153,7 +177,7 @@ export default function JournalPost({ pageContext }) {
         {/* Lightbox */}
         {lightboxIndex !== null && (
           <div
-            className={`${styles.lightbox} lightbox-enter`}
+            className={styles.lightbox}
             onClick={closeLightbox}
             role="dialog"
             aria-modal="true"
@@ -183,6 +207,9 @@ export default function JournalPost({ pageContext }) {
                 src={`${allImages[lightboxIndex].url}?w=1600&auto=format`}
                 alt={allImages[lightboxIndex].alt}
                 className={styles.lightboxImage}
+                width={allImages[lightboxIndex].size?.width}
+                height={allImages[lightboxIndex].size?.height}
+                style={{ viewTransitionName: "journal-photo" }}
               />
               {allImages[lightboxIndex].caption && (
                 <figcaption className={styles.lightboxCaption}>

@@ -1,8 +1,10 @@
 import "../css/_main.css";
-import React, { useRef, useState, useCallback, useEffect } from "react";
-import { createPortal } from "react-dom";
+import React from "react";
 import { Link } from "gatsby";
 import Layout from "../components/layout/layout";
+import ProjectList from "../components/project-list/project-list";
+import HeroAccent from "../components/hero-accent";
+import CountUp from "../components/count-up";
 import { useScrollReveal } from "../motion";
 import { useTheme } from "../theme/theme-provider";
 
@@ -22,64 +24,8 @@ const STATS = [
   { n: "1", l: "Nonprofit co-founded" },
 ];
 
-function SelectedWork() {
-  const peekRef = useRef(null);
-  const [caption, setCaption] = useState("");
-  const [image, setImage] = useState(null);
-  const [show, setShow] = useState(false);
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
-
-  const onMove = useCallback((e) => {
-    const el = peekRef.current;
-    if (!el) return;
-    el.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%, -50%) scale(1)`;
-  }, []);
-
-  return (
-    <div
-      role="presentation"
-      onMouseMove={onMove}
-      onMouseLeave={() => setShow(false)}
-    >
-      <div className="listC">
-        {SELECTED.map((p, i) => (
-          <Link
-            to={`/${p.slug}`}
-            className="litem"
-            key={p.slug}
-            onMouseEnter={() => {
-              setCaption(p.title);
-              setImage(p.image || null);
-              setShow(true);
-            }}
-          >
-            <span className="idx">{String(i + 1).padStart(2, "0")}</span>
-            <span className="tt">{p.title}</span>
-            <span className="meta">
-              <span className="role">{p.role}</span>
-              <span className="tags">{p.tags}</span>
-            </span>
-          </Link>
-        ))}
-      </div>
-
-      {mounted &&
-        createPortal(
-          <div ref={peekRef} className={`peek ${show ? "show" : ""}`} aria-hidden="true">
-            <div className="media">
-              {image && <img src={image} alt="" />}
-              <span className="media-cap">{caption}</span>
-            </div>
-          </div>,
-          document.body
-        )}
-    </div>
-  );
-}
-
 function Showcase() {
-  const { brand, brands, setBrand } = useTheme();
+  const { brand, brands, setBrand, resolvedMode } = useTheme();
   return (
     <div className="showcaseC">
       <span className="kicker" style={{ justifyContent: "center" }}>
@@ -99,19 +45,21 @@ function Showcase() {
         </p>
         <p>Personally, I'm curious as to what you think of Kooky.</p>
       </div>
-      <div className="chips">
+      <div className="brand-tiles">
         {brands.map((b) => (
           <button
+            type="button"
             key={b.path}
-            className={`chip ${b.path === brand ? "is-active" : ""}`}
+            className="brand-tile"
+            data-brand={b.path}
+            data-mode={resolvedMode}
             aria-pressed={b.path === brand}
-            onClick={() => setBrand(b.path)}
+            onClick={(event) => setBrand(b.path, event.currentTarget)}
           >
-            <span className="sw">
-              <i style={{ background: b.primary }} />
-              <i style={{ background: b.secondary }} />
-            </span>
-            {b.label}
+            <span>{b.label}</span>
+            <span className="type-sample" aria-hidden="true">Aa</span>
+            <span className="tile-palette" aria-hidden="true"><i /><i /></span>
+            <span className="tile-check" aria-hidden="true">✓</span>
           </button>
         ))}
       </div>
@@ -134,7 +82,7 @@ const Home = () => {
         <span className="kicker">Software engineer · AI engineer</span>
         <h1 className="display" style={{ marginTop: "1.2rem" }}>
           I build design systems and{" "}
-          <span className="brandword">beautifully simple</span> products.
+          <HeroAccent>beautifully simple</HeroAccent> products.
         </h1>
         <div className="heroC-sub">
           <p className="lede">
@@ -168,7 +116,7 @@ const Home = () => {
           whether or not I could.
         </p>
         <div ref={listRef} className="scroll-reveal">
-          <SelectedWork />
+          <ProjectList projects={SELECTED} />
         </div>
       </section>
 
@@ -183,7 +131,7 @@ const Home = () => {
             <div className="statline">
               {STATS.map((s) => (
                 <div className="stat" key={s.l}>
-                  <span className="n">{s.n}</span>
+                  <CountUp value={s.n} />
                   <span className="l">{s.l}</span>
                 </div>
               ))}

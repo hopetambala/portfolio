@@ -64,7 +64,7 @@ const Journal = () => {
             const photoCount =
               1 + (post.gallery?.images || []).filter((img) => img.url).length;
             return (
-              <Link key={post._id} to={`/journal/${post.slug}`} className="jcard">
+              <Link key={post._id} to={`/journal/${post.slug}`} className="jcard" data-preview={`journal/${post.slug}`}>
                 <div className="media">
                   <img
                     src={`${imageUrl}?w=800&h=1000&fit=crop&auto=format`}

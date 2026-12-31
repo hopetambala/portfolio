@@ -1,72 +1,50 @@
 import { useEffect, useRef } from 'react';
 
-// threshold is a fraction of the TARGET's own height, not the viewport's — an
-// element taller than ~1/threshold viewports can never reach it, so it stays
-// hidden forever. Default low to stay safe for long, image-heavy content.
-export function useScrollReveal(threshold = 0.01) {
+function useReveal(threshold, staggerMs) {
   const ref = useRef(null);
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
-
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      el.classList.add('is-visible');
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       return;
     }
 
+    // Only move content that started offscreen. Gatsby may have painted the
+    // first viewport long before this observer runs.
+    let pending = [];
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          el.classList.add('is-visible');
-          observer.disconnect();
+        if (!entry.isIntersecting) {
+          pending = staggerMs === undefined ? [el] : Array.from(el.children);
+          pending.forEach((item) => item.classList.add('reveal-pending'));
+          return;
         }
+
+        observer.disconnect();
+        pending.forEach((item, i) => {
+          if (staggerMs) {
+            item.style.setProperty('--reveal-delay', `${i * staggerMs}ms`);
+          }
+          item.classList.replace('reveal-pending', 'reveal-visible');
+        });
       },
       { threshold }
     );
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, [threshold]);
+  }, [threshold, staggerMs]);
 
   return ref;
 }
 
+// Keep the threshold low for sections taller than the viewport.
+export function useScrollReveal(threshold = 0.01) {
+  return useReveal(threshold);
+}
+
 export function useStaggerReveal(threshold = 0.1, staggerMs = 80) {
-  const ref = useRef(null);
-
-  useEffect(() => {
-    const container = ref.current;
-    if (!container) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    const children = Array.from(container.children);
-    children.forEach((child) => child.classList.add('stagger-item'));
-
-    const timeouts = [];
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          children.forEach((child, i) => {
-            timeouts.push(
-              setTimeout(() => child.classList.add('stagger-visible'), i * staggerMs)
-            );
-          });
-          observer.disconnect();
-        }
-      },
-      { threshold }
-    );
-
-    observer.observe(container);
-    return () => {
-      timeouts.forEach(clearTimeout);
-      observer.disconnect();
-    };
-  }, [threshold, staggerMs]);
-
-  return ref;
+  return useReveal(threshold, staggerMs);
 }
 
 export function triggerPageTransition() {
@@ -81,7 +59,8 @@ export function scrollToHash(location, prevLocation) {
   if (location.hash && prevLocation && prevLocation.pathname !== location.pathname) {
     setTimeout(() => {
       const el = document.querySelector(location.hash);
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (el) el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
     }, 100);
   }
 }

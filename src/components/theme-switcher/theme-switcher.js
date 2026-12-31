@@ -56,7 +56,7 @@ export const ThemeSwitcher = () => {
                 key={b.path}
                 type="button"
                 className={`${styles.brand} ${b.path === brand ? styles.isActive : ""}`}
-                onClick={() => setBrand(b.path)}
+                onClick={(event) => setBrand(b.path, event.currentTarget)}
               >
                 <DualSwatch brand={b} />
                 <span className={styles.brandText}>

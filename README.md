@@ -133,6 +133,12 @@ Write the project story below the closing `---`. Use `description` for the short
 - **Homepage** — The tests require a boolean `selectedProject`. To change what actually appears under Selected work, edit `SELECTED` in [`src/pages/index.js`](src/pages/index.js).
 - **Links** — Project pages support `appstore`, `website`, `live`, `github` and `npm`.
 
+### Project animations
+
+Set a project's animation once in [project-motion.js](src/data/project-motion.js) using its slug. For example, `"puente-collect": "network"` gives Puente Collect the same animated mark in Selected work, the Work grid and filtered views. Choose from `palette`, `network`, `blocks`, `watch`, `sneaker` and `chat`. Unmapped projects show a static arrow.
+
+[ProjectList](src/components/project-list/project-list.js) accepts a `projects` array shaped like `SELECTED`. Set `motion` on an individual entry to override the shared choice for that list. To add a new animation, add its SVG to [ProjectMark](src/components/project-mark/project-mark.js) and its keyframes to [project-mark.css](src/components/project-mark/project-mark.css). The `project-motion` class on the row or card triggers playback on hover and keyboard focus. Touch users see the animation once as the mark scrolls into view. The marks stay still when visitors prefer reduced motion.
+
 ### Project previews
 
 Store previews in [`static/images/projects/`](static/images/projects/) and use paths starting with `/images/projects/` in frontmatter. For a silent 16:10 MP4, include a matching poster in `imageStill` and a description in `imageAlt`. Visitors who prefer reduced motion see the poster.

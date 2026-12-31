@@ -20,19 +20,6 @@
   to   { opacity: 1; transform: translateX(0); }
 }
 
-/* Scroll reveal — hidden until .is-visible is added via IntersectionObserver */
-.scroll-reveal {
-  opacity: 0;
-  transform: translateY(32px);
-  transition: opacity 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-              transform 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-}
-
-.scroll-reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
 /* Hero entrance classes — play immediately on page load */
 .animate-fade-up    { animation: fadeUp       0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94) both; }
 .animate-fade-in    { animation: fadeIn        0.4s  ease both; }
@@ -54,36 +41,8 @@
   animation: pageEnter 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94) backwards;
 }
 
-/* Stagger reveal — applied programmatically by useStaggerReveal */
-.stagger-item {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-              transform 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-}
-
-.stagger-item.stagger-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Lightbox entrance */
-@keyframes lightboxEnter {
-  from { opacity: 0; transform: scale(0.96); }
-  to   { opacity: 1; transform: scale(1); }
-}
-
-.lightbox-enter {
-  animation: lightboxEnter 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
-}
-
 /* Respect reduced motion preferences */
 @media (prefers-reduced-motion: reduce) {
-  .scroll-reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
   .animate-fade-up,
   .animate-fade-in,
   .animate-slide-right {
@@ -92,12 +51,34 @@
   .page-enter {
     animation: none;
   }
-  .stagger-item {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-  .lightbox-enter {
-    animation: none;
-  }
+}
+
+.traveling-preview {
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 150;
+  pointer-events: none;
+  max-width: none;
+  object-fit: cover;
+  object-position: center top;
+}
+
+@keyframes spread-theme {
+  from { clip-path: circle(0 at var(--origin-x) var(--origin-y)); }
+  to { clip-path: circle(145vmax at var(--origin-x) var(--origin-y)); }
+}
+
+html.switching-brand * { transition: none !important; }
+html.switching-brand::view-transition-old(root),
+html.switching-brand::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html.switching-brand::view-transition-new(root) {
+  animation: spread-theme .55s cubic-bezier(.4,0,.2,1) both;
+}
+
+::view-transition-group(journal-photo) {
+  animation-duration: .4s;
+  animation-timing-function: cubic-bezier(.25,.75,.2,1);
 }
