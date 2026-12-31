@@ -3,7 +3,7 @@
   "private": false,
   "description": "Hope's Portfolio",
   "version": "0.1.0",
-  "license": "MIT",
+  "license": "0BSD",
   "scripts": {
     "tokens": "node scripts/generate-dlite-theme.js",
     "prebuild": "npm run tokens",

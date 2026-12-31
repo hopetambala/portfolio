@@ -1,173 +1,193 @@
-# Hope's Portfolio
+<a id="readme-top"></a>
 
-A personal portfolio and photo journal built with Gatsby, React, and Sanity CMS.
+<div align="center">
+  <a href="https://www.hopetambala.com/">
+    <img src="src/assets/images/icon.png" alt="Hope wearing a beret and holding a paintbrush" width="80" height="80">
+  </a>
 
-## Tech Stack
+  <h1>Hope Tambala’s Portfolio</h1>
 
-- **Framework**: [Gatsby 5](https://www.gatsbyjs.com/) (React 18)
-- **Content**: Local Markdown files with YAML frontmatter
-- **Photo Journal**: [Sanity CMS](https://www.sanity.io/) via `@sanity/client` (GROQ queries)
-- **Styling**: CSS Modules with custom design tokens
-- **Testing**: Jest (markdown frontmatter validation)
-- **Analytics**: Google Analytics (gtag)
+  <p>
+    My design systems, apps, nonprofit work and photo journal.
+    <br>
+    <a href="https://www.hopetambala.com/"><strong>Visit the portfolio »</strong></a>
+    <br><br>
+    <a href="#getting-started">Run locally</a>
+    &middot;
+    <a href="https://github.com/hopetambala/portfolio/issues/new">Report a bug</a>
+    &middot;
+    <a href="https://github.com/hopetambala/portfolio/issues/new?title=Suggestion%3A%20">Suggest a feature</a>
+  </p>
+</div>
 
-## Project Structure
+<details>
+  <summary>Table of contents</summary>
+  <ol>
+    <li><a href="#about-the-project">About the project</a>
+      <ul><li><a href="#built-with">Built with</a></li></ul>
+    </li>
+    <li><a href="#getting-started">Getting started</a>
+      <ul>
+        <li><a href="#installation">Installation</a></li>
+        <li><a href="#sanity-and-production-builds">Sanity and production builds</a></li>
+      </ul>
+    </li>
+    <li><a href="#usage">Usage</a>
+      <ul>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#project-previews">Project previews</a></li>
+        <li><a href="#about-and-work-experience">About and work experience</a></li>
+        <li><a href="#photo-journal">Photo journal</a></li>
+      </ul>
+    </li>
+    <li><a href="#contributing">Contributing</a></li>
+    <li><a href="#license">License</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#acknowledgments">Acknowledgments</a></li>
+  </ol>
+</details>
 
-```
-src/
-├── components/       # Reusable UI components (Card, Grid, Section, etc.)
-├── css/              # Global styles, variables, fonts, reset
-├── data/
-│   ├── projects/     # Project markdown files
-│   ├── work-experience/ # Work experience markdown files
-│   ├── landing.md    # Homepage content
-│   └── about.md      # About page content
-├── pages/            # Route pages (index, about, journal)
-└── assets/           # Fonts and images
-```
+## About the project
 
-## Getting Started
+I built [dLite](https://www.hopetambala.com/dlite-tokens/) for my personal projects, and this site is one of them. Try switching from **Survivor** to **Kooky** in the navigation. The type and colors change across the site, right down to the buttons on my [Work page](https://www.hopetambala.com/work/).
 
-### Prerequisites
+[![Work page with category filters and project cards for Construct and dLite Tokens](docs/work.png)](https://www.hopetambala.com/work/)
 
-- Node.js >= 24
-- Yarn
+### Built with
+
+[![Gatsby][gatsby-badge]][gatsby]
+[![React][react-badge]][react]
+[![Sanity][sanity-badge]][sanity]
+
+Gatsby 5 and React 18 turn Markdown files into project pages and pull photos from Sanity at build time. The styles use global CSS, CSS Modules and [dLite design tokens](https://github.com/hopetambala/style-dictionary-dlite).
+
+## Getting started
 
 ### Installation
 
-```bash
-yarn install
+You'll need Git, Node.js 24 or later and npm. If you use nvm, run `nvm install` inside the repository to use the version in [`.nvmrc`](.nvmrc).
+
+```sh
+git clone https://github.com/hopetambala/portfolio.git
+cd portfolio
+npm ci
+npm run develop
 ```
 
-### Environment Variables
+Open [localhost:8000](http://localhost:8000). You can work on the portfolio without Sanity credentials. Gatsby logs a warning and skips the journal posts.
 
-Create a `.env.development` file:
+### Sanity and production builds
 
-```
-SANITY_PROJECT_ID=<your sanity project id>
-SANITY_DATASET=<your dataset name>
-SANITY_TOKEN=<your read token>
-```
+To load photos locally, create `.env.development` in the repository root. For a production build, use `.env.production` or set the variables in your hosting environment.
 
-### Development
-
-```bash
-yarn develop        # Start dev server at localhost:8000
-yarn build          # Production build
-yarn serve          # Serve production build locally
-yarn clean          # Clear Gatsby cache
-yarn test           # Run markdown validation tests
-yarn prettier       # Format all files
+```dotenv
+SANITY_PROJECT_ID=mesj4ezg
+SANITY_DATASET=production
 ```
 
-## Content
+These are the settings for my journal. If your dataset requires authentication, add `SANITY_TOKEN` with a read token. Keep it out of version control. Restart Gatsby after changing the environment.
 
-### Adding a Project
+Production builds require `SANITY_PROJECT_ID`. If the journal query fails, [Gatsby stops the build](gatsby-node.js) to avoid publishing an empty journal.
 
-Create a new `.md` file in `src/data/projects/` with this frontmatter:
+```sh
+npm run build
+npm run serve
+```
+
+Preview the production build at [localhost:9000](http://localhost:9000).
+
+<p align="right"><a href="#readme-top">Back to top</a></p>
+
+## Usage
+
+| Command            | What it does                                                                                                       |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------ |
+| `npm test`         | Checks Markdown frontmatter, unique slugs, preview files, project visibility and photo caption formatting.         |
+| `npm run tokens`   | Regenerates `src/css/dlite-theme.css` from dLite tokens. Runs automatically before `develop`, `start` and `build`. |
+| `npm run clean`    | Clears Gatsby’s cache and the generated `public/` directory.                                                       |
+| `npm run prettier` | Formats files across the repository in place.                                                                      |
+
+### Projects
+
+Add a Markdown file to [`src/data/projects/`](src/data/projects/). Here's a shortened example from [dLite Tokens](src/data/projects/dlite-tokens.md).
 
 ```yaml
 ---
-title: "Project Name"
-slug: "project-name"
-category: "design-systems" # design-systems | nonprofit | apps | personal | professional
-role: "Your Role"
-date: "YYYY-MM-DD"
-selectedProject: false # true to feature on homepage
-active: true # false hides the project from the site
+title: dLite Tokens
+slug: dlite-tokens
+category: design-systems
+role: Design Engineer
+date: "2026-07-06"
+selectedProject: true
 links:
-  github: "https://github.com/..."
-  npm: "https://www.npmjs.com/..."
-  live: "https://..."
-  website: "https://..."
-  appstore: "https://apps.apple.com/..."
+  github: https://github.com/hopetambala/style-dictionary-dlite
+  live: https://hopetambala.github.io/style-dictionary-dlite
+image: /images/projects/dlite-tokens.gif
 ---
-
-Your project description in Markdown.
 ```
 
-### Adding Work Experience
+Write the project story below the closing `---`. Use `description` for the short summary on the Work card and `tech` for a list of tools.
 
-Create a new `.md` file in `src/data/work-experience/`:
+- **Project page** — Choose a unique slug using lowercase letters, numbers and hyphens. Gatsby creates `/<slug>/`. Set `active: false` to skip page creation and hide the card from Work.
+- **Work filters** — Use `design-systems`, `nonprofit`, `apps` or `personal`. For multiple filters, add a `categories` list that includes the primary `category`. Work uses this list when present. A project tagged only `professional` has its own page but stays off Work.
+- **Homepage** — The tests require a boolean `selectedProject`. To change what actually appears under Selected work, edit `SELECTED` in [`src/pages/index.js`](src/pages/index.js).
+- **Links** — Project pages support `appstore`, `website`, `live`, `github` and `npm`.
 
-```yaml
----
-type: "work-experience"
-company: "Company Name"
-role: "Your Title"
-skills:
-  - "Skill 1"
-  - "Skill 2"
-time: "2023 - Present"
-order: 5 # Higher = appears first
----
+### Project previews
 
-Description of your work.
-```
+Store previews in [`static/images/projects/`](static/images/projects/) and use paths starting with `/images/projects/` in frontmatter. For a silent 16:10 MP4, include a matching poster in `imageStill` and a description in `imageAlt`. Visitors who prefer reduced motion see the poster.
 
-### Photo Journal
+To record GIFs from projects with a `links.live` URL, install Chromium once and run the capture script.
 
-The `/journal` page pulls photo entries from Sanity CMS (`projectId: mesj4ezg`, `dataset: production`).
-
-Use the hosted Studio to add or edit images:
-
-1. Open [https://mesj4ezg.sanity.studio/](https://mesj4ezg.sanity.studio/)
-2. Go to **Post**
-3. Open an existing post or create a new one
-4. Upload images in **Main image** and/or **Gallery**
-5. Publish the document
-
-Run Studio locally if needed:
-
-1. `cd ../portfolio-studio`
-2. `npm run dev`
-3. Open `http://localhost:3333`
-
-## Project GIF Capture
-
-Project demo GIFs are generated with Playwright and stored in `static/images/projects/`.
-
-```bash
-# Capture GIFs for projects with a live URL, preserving custom WebP and MP4 previews
+```sh
+npx playwright install chromium
 npm run screenshot:projects
+```
 
-# Capture a single project
+The script records a six-second scroll by default and updates each project's `image` field. The batch command skips WebP and MP4 previews. **Targeting a slug with `--only` replaces even a custom preview** with the generated GIF.
+
+```sh
 npm run screenshot:projects -- --only=stakeout
 ```
 
-**How it works** (`scripts/screenshot-projects.js`):
-- Finds projects with a `links.live` field. Use `--only` to explicitly replace a custom WebP or MP4 preview with a GIF.
-- For silent looping videos, use a 16:10 MP4 in `image` and a matching poster in `imageStill`. Reduced-motion viewers see only the poster.
-- **Default**: 6-second scroll-based capture
-- **Custom captures**: projects needing specific interactions (editor flows, drag-and-drop, etc.) define their own sequence in the `CUSTOM_CAPTURES` map, keyed by slug
+For interactions such as dragging a fence in StakeOut, add a handler keyed by slug to `CUSTOM_CAPTURES` in [`scripts/screenshot-projects.js`](scripts/screenshot-projects.js).
 
-**Adding a custom capture for a new project:**
-1. Add the project markdown with `links: { live: "https://..." }`
-2. Add a handler in `CUSTOM_CAPTURES` inside `screenshot-projects.js`
-3. Run `npm run screenshot:projects -- --only=<slug>`
+### About and work experience
 
-### Existing custom captures
+Edit [`src/data/about.md`](src/data/about.md) for the bio. For a new role, copy [the Etsy entry](src/data/work-experience/etsy.md) into a new file in [`src/data/work-experience/`](src/data/work-experience/). Keep `type: work-experience`, update `company`, `role`, `skills` and `time`, then write the description below the frontmatter. Higher `order` values appear first.
 
-| Slug | Interaction sequence |
-|------|----------------------|
-| `stakeout` | Landing → editor → load sample property → drag fence element → toggle 3D view |
+### Photo journal
 
-### Prerequisites
+1. Open [Sanity Studio](https://mesj4ezg.sanity.studio/) and create or edit a **Post**.
+2. Set the title, slug and publication date. Gatsby uses the slug for `/journal/<slug>/`.
+3. Add a **Main image** with alt text and any additional photos to **Gallery**. Upload files with EXIF data to include camera settings in the captions.
+4. Publish the post, then restart the development server or rebuild the site to fetch it.
 
-- `playwright` chromium installed: `npx playwright install chromium`
-- `gif-encoder-2` and `pngjs` (already in `devDependencies`)
+If you have the separate Studio project checked out at `../portfolio-studio`, run `npm run dev` in that directory and open [localhost:3333](http://localhost:3333).
 
-## Testing
+<p align="right"><a href="#readme-top">Back to top</a></p>
 
-```bash
-yarn test
-```
+## Contributing
 
-Tests validate that all Markdown files have:
-- Valid YAML frontmatter (no syntax errors)
-- Required fields with correct types
-- Unique slugs (no duplicates)
+Check the [open issues](https://github.com/hopetambala/portfolio/issues) or [report a bug](https://github.com/hopetambala/portfolio/issues/new) with the page URL and steps to reproduce it. For a code change, fork the repository, work on a branch and run `npm test` before opening a pull request. Screenshots help when the change is visual.
 
 ## License
 
-MIT
+See [LICENSE](LICENSE) for the BSD Zero Clause License (0BSD).
+
+## Contact
+
+Hope Tambala · [Email](mailto:hopetambala@gmail.com) · [LinkedIn](https://www.linkedin.com/in/hope-tambala/) · [GitHub](https://github.com/hopetambala)
+
+## Acknowledgments
+
+I adapted this README from [Othneil Drew’s Best-README-Template](https://github.com/othneildrew/Best-README-Template) and used [Shields.io](https://shields.io/) for the badges.
+
+<p align="right"><a href="#readme-top">Back to top</a></p>
+
+[gatsby-badge]: https://img.shields.io/badge/Gatsby-663399?style=for-the-badge&logo=gatsby&logoColor=white
+[gatsby]: https://www.gatsbyjs.com/
+[react-badge]: https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB
+[react]: https://react.dev/
+[sanity-badge]: https://img.shields.io/badge/Sanity-F03E2F?style=for-the-badge&logo=sanity&logoColor=white
+[sanity]: https://www.sanity.io/
