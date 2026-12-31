@@ -13,7 +13,7 @@ links:
   github: 'https://github.com/hopetambala/puente-reactnative-collect'
 image: /images/projects/puente-collect-preview.webp
 imageStill: /images/projects/puente-collect-still.webp
-imageAlt: Puente Collect saving a form offline, showing a record waiting to sync, and confirming the queue is clear.
+imageAlt: Puente Collect showing a Spanish interview form offline and a sample record waiting to sync.
 description: >-
   I used to go through paper health records by candlelight in the
   Dominican Republic. A good bit of why I became an engineer started there.

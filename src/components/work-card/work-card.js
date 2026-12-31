@@ -5,15 +5,26 @@ import ProjectImage from "../project-image";
 export const CATEGORY_LABELS = {
   "design-systems": "Design Systems",
   nonprofit: "Nonprofit",
-  apps: "Shipped Apps",
-  prototypes: "App Prototypes",
+  apps: "Apps",
   personal: "Personal Websites",
   professional: "Professional Work",
 };
 
+// Collect introduces the interviews that Manage picks up on the web.
+const nonprofitOrder = ["puente-collect", "puente-manage"];
+export function orderForCategory(projects, category) {
+  if (category !== "nonprofit") return projects;
+  const rank = ({ frontmatter }) => {
+    const index = nonprofitOrder.indexOf(frontmatter.slug);
+    return index < 0 ? nonprofitOrder.length : index;
+  };
+  return [...projects].sort((a, b) => rank(a) - rank(b));
+}
+
 function primaryLink(links) {
   if (!links) return null;
   if (links.appstore) return { href: links.appstore, label: "App Store" };
+  if (links.website) return { href: links.website, label: "Visit" };
   if (links.live) return { href: links.live, label: "Visit" };
   if (links.github) return { href: links.github, label: "GitHub" };
   return null;
@@ -27,7 +38,9 @@ export const WorkCard = ({ node }) => {
       <Link to={`/${fm.slug}`} className="wcard-media" aria-hidden="true" tabIndex={-1}>
         <div className="media">
           {fm.image && <ProjectImage image={fm.image} imageStill={fm.imageStill} />}
-          {!fm.links?.appstore && <span className="media-cap">{fm.title}</span>}
+          {fm.category !== "apps" && !fm.links?.appstore && (
+            <span className="media-cap">{fm.title}</span>
+          )}
         </div>
       </Link>
       <span className="wcard-cat">{CATEGORY_LABELS[fm.category] || fm.category}</span>

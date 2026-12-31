@@ -10,9 +10,9 @@ selectedProject: true
 links:
   appstore: 'https://apps.apple.com/us/app/try-your-triathlon-coach/id6796889717'
   website: 'https://try-coach.netlify.app/'
-image: /images/projects/try-preview.webp
+image: /images/projects/try-preview.mp4
 imageStill: /images/projects/try-still.webp
-imageAlt: Try on Apple Watch showing a warm-up, a run interval workout, and a race rehearsal.
+imageAlt: Try on Apple Watch showing the time remaining during a swim, bike ride and run.
 description: >-
   I built an Apple Watch app to coach you through your first triathlon.
   A good bit of the coaching involves tapping you on the wrist.

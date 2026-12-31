@@ -1,0 +1,62 @@
+.comparison {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 8 / 5;
+  overflow: hidden;
+}
+
+.comparison > img[alt],
+.comparison input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+}
+
+.original {
+  clip-path: inset(0 calc(100% - var(--split)) 0 0);
+}
+
+.before,
+.after {
+  position: absolute;
+  top: 4%;
+  padding: 0.4em 0.8em;
+  border-radius: 2em;
+  background: #151928a8;
+  color: white;
+  font: 600 clamp(0.7rem, 1.1vw, 0.9rem) system-ui, sans-serif;
+}
+
+.before { left: 3%; }
+.after { right: 3%; }
+
+.divider {
+  position: absolute;
+  inset-block: 0;
+  left: var(--split);
+  width: 2px;
+  transform: translateX(-50%);
+  display: grid;
+  place-content: center;
+  background: white;
+  box-shadow: 0 0 5px #1114;
+}
+
+.divider svg {
+  max-width: none;
+  filter: drop-shadow(0 1px 4px #1115);
+}
+
+.comparison input {
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.comparison:has(:focus-visible) {
+  outline: 3px solid white;
+  outline-offset: -6px;
+}

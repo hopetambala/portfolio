@@ -1,9 +1,9 @@
 ---
 title: Listings Tracker
 slug: listings-tracker
-category: prototypes
+category: apps
 categories:
-  - prototypes
+  - apps
 role: Full-Stack Engineer
 date: '2026-04-01'
 selectedProject: false

@@ -12,8 +12,8 @@ links:
   github: 'https://github.com/hopetambala/operation-santa'
 image: /images/projects/operation-santa.gif
 description: >-
-  I built the software the Pasadena Jaycees use to organize Christmas Eve.
-  At some point this involved figuring out how to pack Santa's trunk.
+  I used my design system, dLite, to help the Pasadena Jaycees organize
+  Christmas Eve. At some point this involved figuring out how to pack Santa's trunk.
 tech:
   - Tauri
   - React
@@ -25,7 +25,7 @@ I don't think I fully appreciated the amount of logistical planning that goes in
 
 For a little bit of context, the [Pasadena Jaycees](https://pasadenajaycees.org/operation-santa/) have been delivering gifts to children on Christmas Eve since 1934. Hundreds of volunteers collect toys, read letters, pack gifts and dress up as Santa, Mrs. Claus and elves to visit families.
 
-I built **Operation Santa**, a desktop application for Mac and Windows, to help the Jaycees coordinate all of this. I used Tauri so I could build the interface in React and handle things like encrypting the families' information locally in Rust.
+I built **Operation Santa**, a desktop application for Mac and Windows, to help the Jaycees coordinate all of this. I used React and [my design system, dLite](/dlite-tokens/) for the interface. Tauri let me handle things like encrypting the families' information locally in Rust.
 
 ## What did you ask Santa for?
 

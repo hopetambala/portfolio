@@ -2,14 +2,14 @@ import React from "react";
 import { graphql, Link } from "gatsby";
 import Layout from "../layout/layout";
 import ProjectImage from "../project-image";
+import PhotoComparison from "./photo-comparison";
 import { useScrollReveal } from "../../motion";
 
 const CATEGORY_LABELS = {
   "design-systems": "Design Systems",
   nonprofit: "Nonprofit Engineering",
-  apps: "Shipped App",
+  apps: "Apps",
   personal: "Personal Websites",
-  prototypes: "App Prototypes",
   professional: "Professional Work",
 };
 
@@ -25,6 +25,7 @@ const LINK_ORDER = ["appstore", "website", "live", "github", "npm"];
 export default function Post({ data }) {
   const { frontmatter, html } = data.markdownRemark;
   const { title, role, category, links, image, date, tech } = frontmatter;
+  const { comparison } = frontmatter;
   const categoryLabel = CATEGORY_LABELS[category] || category;
   const year = date ? new Date(date).getFullYear() : null;
 
@@ -33,7 +34,10 @@ export default function Post({ data }) {
 
   return (
     <Layout>
-      <article className="wrap ed" style={{ paddingBottom: "clamp(4rem, 9vw, 9rem)" }}>
+      <article
+        className={`wrap ed${comparison ? " post-split" : ""}`}
+        style={{ paddingBottom: "clamp(4rem, 9vw, 9rem)" }}
+      >
         <nav className="postcrumbs" aria-label="Breadcrumb">
           <Link to="/">Home</Link>
           <span aria-hidden="true"> / </span>
@@ -47,6 +51,11 @@ export default function Post({ data }) {
           <h1 className="h-xl" style={{ marginTop: "0.8rem" }}>
             {title}
           </h1>
+          {comparison && frontmatter.description && (
+            <p className="lede" style={{ marginTop: "1rem" }}>
+              {frontmatter.description}
+            </p>
+          )}
           <div className="postmeta">
             {role && <span className="mono">{role}</span>}
             {year && <span className="mono">{year}</span>}
@@ -76,11 +85,15 @@ export default function Post({ data }) {
 
         {image && (
           <div ref={heroRef} className="scroll-reveal posthero">
-            <ProjectImage
-              image={image}
-              imageStill={frontmatter.imageStill}
-              alt={frontmatter.imageAlt || `${title} screenshot`}
-            />
+            {comparison ? (
+              <PhotoComparison {...comparison} alt={frontmatter.imageAlt} />
+            ) : (
+              <ProjectImage
+                image={image}
+                imageStill={frontmatter.imageStill}
+                alt={frontmatter.imageAlt || `${title} screenshot`}
+              />
+            )}
           </div>
         )}
 
@@ -101,6 +114,11 @@ export const query = graphql`
       frontmatter {
         title
         slug
+        description
+        comparison {
+          before
+          after
+        }
         role
         category
         date

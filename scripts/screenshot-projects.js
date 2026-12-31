@@ -444,6 +444,8 @@ async function run() {
   let targets = [];
   for (const filePath of mdFiles) {
     const { data } = matter(fs.readFileSync(filePath, "utf8"));
+    // Preserve custom previews unless the project was explicitly requested.
+    if (!onlyFilter && /\.(webp|mp4)$/.test(data.image)) continue;
     if (data.links?.live) {
       targets.push({ filePath, slug: data.slug, url: data.links.live });
     }
@@ -469,6 +471,7 @@ async function run() {
       await navigate(page, url);
 
       await handleAuth(page, slug);
+      await page.evaluate(() => document.fonts.ready);
 
       const customCapture = CUSTOM_CAPTURES[slug];
       const outFile = customCapture

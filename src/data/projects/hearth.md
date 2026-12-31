@@ -1,13 +1,15 @@
 ---
 title: Hearth
 slug: hearth
-category: prototypes
+category: apps
 categories:
-  - prototypes
+  - apps
 role: Software Engineer
 date: '2026-10-01'
 selectedProject: false
-image: /images/projects/hearth.gif
+image: /images/projects/hearth-preview.mp4
+imageStill: /images/projects/hearth-still.webp
+imageAlt: Hearth adds 4½ cups of flour for focaccia and 1½ for a skillet cookie to one grocery list as 6 cups.
 description: >-
   I wanted to pick out a few recipes for the week and have somebody
   else figure out how much butter we needed to buy. I wrote some software to do it.

@@ -3,16 +3,9 @@ import React, { useMemo, useState } from "react";
 import { useStaticQuery, graphql, navigate } from "gatsby";
 import Layout from "../components/layout/layout";
 import { CATEGORY_DESCRIPTIONS } from "../components/category-page/descriptions";
-import { WorkCard } from "../components/work-card/work-card";
+import { WorkCard, CATEGORY_LABELS, orderForCategory } from "../components/work-card/work-card";
 
-const CATEGORIES = [
-  { key: "design-systems", label: "Design Systems", slug: "design-systems" },
-  { key: "nonprofit",       label: "Nonprofit",       slug: "nonprofit"       },
-  { key: "apps",            label: "Shipped Apps",    slug: "apps"            },
-  { key: "prototypes",      label: "App Prototypes",  slug: "prototypes"      },
-  { key: "personal",        label: "Personal Websites", slug: "personal"      },
-];
-const IN_SCOPE = CATEGORIES.map((c) => c.key);
+const IN_SCOPE = ["design-systems", "nonprofit", "apps", "personal"];
 
 const WorkPage = ({ pageContext = {} }) => {
   const { initialCategory = "all" } = pageContext;
@@ -36,6 +29,7 @@ const WorkPage = ({ pageContext = {} }) => {
             active
             links {
               appstore
+              website
               live
               github
             }
@@ -70,7 +64,8 @@ const WorkPage = ({ pageContext = {} }) => {
   const ordered = useMemo(() => {
     const out = [];
     for (const cat of IN_SCOPE) {
-      out.push(...projects.filter((p) => p.frontmatter.category === cat));
+      const group = projects.filter((p) => p.frontmatter.category === cat);
+      out.push(...orderForCategory(group, cat));
     }
     return out;
   }, [projects]);
@@ -78,7 +73,7 @@ const WorkPage = ({ pageContext = {} }) => {
   const visible =
     active === "all"
       ? ordered
-      : projects.filter((p) => catsOf(p).includes(active));
+      : orderForCategory(projects.filter((p) => catsOf(p).includes(active)), active);
 
   const pad2 = (n) => String(n).padStart(2, "0");
 
@@ -124,14 +119,14 @@ const WorkPage = ({ pageContext = {} }) => {
           >
             All <span className="c">{pad2(counts.all)}</span>
           </button>
-          {CATEGORIES.map((c) => (
+          {IN_SCOPE.map((key) => (
             <button
-              key={c.key}
-              className={`filter ${active === c.key ? "is-active" : ""}`}
-              onClick={() => handleFilter(c.key)}
-              aria-current={active === c.key ? "page" : undefined}
+              key={key}
+              className={`filter ${active === key ? "is-active" : ""}`}
+              onClick={() => handleFilter(key)}
+              aria-current={active === key ? "page" : undefined}
             >
-              {c.label} <span className="c">{pad2(counts[c.key] || 0)}</span>
+              {CATEGORY_LABELS[key]} <span className="c">{pad2(counts[key] || 0)}</span>
             </button>
           ))}
         </nav>

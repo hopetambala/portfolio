@@ -9,7 +9,9 @@ date: '2026-05-16'
 selectedProject: false
 links:
   live: 'https://baby.hopeandcarly.com/'
-image: /images/projects/baby-t.gif
+image: /images/projects/baby-t.webp
+imageStill: /images/projects/baby-t-still.webp
+imageAlt: Carly and I under a tree on our baby announcement website.
 description: >-
   I built our wedding website. A few years later, Carly and I had
   some more news to share!

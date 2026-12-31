@@ -4,11 +4,9 @@ export const CATEGORY_DESCRIPTIONS = {
   nonprofit:
     "My time in the Peace Corps had a pretty profound impact on what I wanted to do with my career. I still get an immense amount of satisfaction out of building software for organizations doing good work in their communities.",
   apps:
-    "Every once in a while, one of my personal projects makes it all the way through Apple's App Store review process and onto somebody else's phone.",
-  prototypes:
-    "I have a tendency to come across a minor inconvenience in my day-to-day life and subsequently spend an exorbitant amount of time engineering a solution for it.",
+    "Every once in a while, one of my personal projects makes it all the way through Apple's App Store review process and onto somebody else's phone. Other times, Carly and I just end up with a grocery list.",
   personal:
-    "Apparently, one of the perks of being related to me is that significant milestones in your life warrant the development of a website.",
+    "Apparently, one of the perks of being related to me is that significant milestones in your life warrant the development of a website. I'm having a hard time explaining how the bagels fit into this.",
   professional:
     "A few things I've worked on professionally and some of the more interesting things I've learned in the process.",
 };

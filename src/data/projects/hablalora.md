@@ -10,9 +10,8 @@ selectedProject: true
 links:
   appstore: 'https://apps.apple.com/us/app/hablalora/id6762737766'
   website: 'https://hablalora.netlify.app/'
-image: /images/projects/hablalora-preview.webp
-imageStill: /images/projects/hablalora-still.webp
-imageAlt: HablaLora asking for a Spanish verb form, explaining a missed accent, and showing the verb library.
+image: /images/projects/hablalora-still.webp
+imageAlt: Two Spanish flashcards showing how adding an accent changes hablo to habló.
 description: >-
   I learned Spanish in the Peace Corps. A few years removed from the
   Dominican Republic, I figured I could use a little help conjugating verbs.

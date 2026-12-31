@@ -1,9 +1,9 @@
 ---
 title: Survivor App
 slug: survivor-app
-category: prototypes
+category: apps
 categories:
-  - prototypes
+  - apps
 role: Full-Stack Engineer
 date: '2024-03-01'
 selectedProject: false

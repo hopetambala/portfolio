@@ -10,9 +10,9 @@ selectedProject: true
 links:
   appstore: 'https://apps.apple.com/us/app/sneaks-collection-tracker/id6786520018'
   live: 'https://sneaks-web.vercel.app'
-image: /images/projects/sneaks-preview.webp
+image: /images/projects/sneaks-preview.mp4
 imageStill: /images/projects/sneaks-still.webp
-imageAlt: The Sneaks share page showing Hope’s cover pair, the collection grid, and the brand filter.
+imageAlt: Five pairs from my collection. The New Balance 9060s flip over to tell the story of buying matching sneakers with Carly.
 description: >-
   I built an app for sneaker collectors and learned pretty quickly that
   I had a lot more interest in calculating cost per wear than they did.

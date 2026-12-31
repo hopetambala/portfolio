@@ -45,7 +45,6 @@ const VALID_CATEGORIES = [
   "nonprofit",
   "apps",
   "personal",
-  "prototypes",
   "professional",
 ];
 
@@ -86,6 +85,22 @@ describe("Project files have required frontmatter", () => {
       if (data.active !== undefined) {
         expect(typeof data.active).toBe("boolean");
       }
+
+    if (data.image?.endsWith(".mp4")) {
+      expect(data.imageStill).toMatch(/^\/images\/.+\.(webp|png|jpe?g)$/);
+      expect(data.imageAlt).toBeTruthy();
+    }
+    const previews = [
+      data.image,
+      data.imageStill,
+      data.comparison?.before,
+      data.comparison?.after,
+    ];
+    for (const image of previews.filter(Boolean)) {
+      if (image.startsWith("/images/")) {
+        expect(fs.existsSync(path.join(__dirname, "../static", image))).toBe(true);
+      }
+    }
     }
   );
 });
@@ -102,6 +117,13 @@ describe("Shipped apps stay public, deactivated projects stay off", () => {
 
   test.each(INACTIVE_SLUGS)("%s is deactivated", (slug) => {
     expect(projectBySlug(slug).active).toBe(false);
+  });
+
+  test.each(["phos", "hearth"])("%s appears in Apps", (slug) => {
+    const data = projectBySlug(slug);
+    expect(data.active).not.toBe(false);
+    expect(data.category).toBe("apps");
+    expect(data.categories).toContain("apps");
   });
 
   test.each(SHIPPED_APP_SLUGS)("%s is a public App Store app with a webpage", (slug) => {

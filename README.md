@@ -70,7 +70,7 @@ Create a new `.md` file in `src/data/projects/` with this frontmatter:
 ---
 title: "Project Name"
 slug: "project-name"
-category: "design-systems" # design-systems | nonprofit | apps | personal | prototypes | professional
+category: "design-systems" # design-systems | nonprofit | apps | personal | professional
 role: "Your Role"
 date: "YYYY-MM-DD"
 selectedProject: false # true to feature on homepage
@@ -128,7 +128,7 @@ Run Studio locally if needed:
 Project demo GIFs are generated with Playwright and stored in `static/images/projects/`.
 
 ```bash
-# Capture GIFs for all projects with a live URL
+# Capture GIFs for projects with a live URL, preserving custom WebP and MP4 previews
 npm run screenshot:projects
 
 # Capture a single project
@@ -136,7 +136,8 @@ npm run screenshot:projects -- --only=stakeout
 ```
 
 **How it works** (`scripts/screenshot-projects.js`):
-- Auto-discovers any `src/data/projects/*.md` file that has a `links.live` field
+- Finds projects with a `links.live` field. Use `--only` to explicitly replace a custom WebP or MP4 preview with a GIF.
+- For silent looping videos, use a 16:10 MP4 in `image` and a matching poster in `imageStill`. Reduced-motion viewers see only the poster.
 - **Default**: 6-second scroll-based capture
 - **Custom captures**: projects needing specific interactions (editor flows, drag-and-drop, etc.) define their own sequence in the `CUSTOM_CAPTURES` map, keyed by slug
 

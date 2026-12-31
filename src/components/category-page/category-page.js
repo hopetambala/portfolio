@@ -1,7 +1,7 @@
 import React from "react";
 import { graphql, Link } from "gatsby";
 import Layout from "../layout/layout";
-import { WorkCard, CATEGORY_LABELS } from "../work-card/work-card";
+import { WorkCard, CATEGORY_LABELS, orderForCategory } from "../work-card/work-card";
 import { useStaggerReveal } from "../../motion";
 import { CATEGORY_DESCRIPTIONS } from "./descriptions";
 
@@ -37,7 +37,7 @@ export default function CategoryPage({ data, pageContext }) {
 
       <div className="wrap" style={{ paddingBottom: "clamp(4rem, 9vw, 9rem)" }}>
         <div className="workgrid" ref={gridRef}>
-          {projects.map((node) => (
+          {orderForCategory(projects, category).map((node) => (
             <WorkCard key={node.frontmatter.slug} node={node} />
           ))}
         </div>
@@ -69,6 +69,7 @@ export const query = graphql`
           imageStill
           links {
             appstore
+            website
             live
             github
           }

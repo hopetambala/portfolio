@@ -1,9 +1,9 @@
 ---
 title: StakeOut
 slug: stakeout
-category: prototypes
+category: apps
 categories:
-  - prototypes
+  - apps
 role: Full-Stack Engineer
 date: '2026-05-01'
 selectedProject: false

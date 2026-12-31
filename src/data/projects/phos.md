@@ -1,17 +1,24 @@
 ---
 title: phos
 slug: phos
-category: prototypes
+category: apps
 categories:
-  - prototypes
+  - apps
 role: Software Engineer
 date: '2026-08-01'
 selectedProject: false
+links:
+  website: 'https://phos-photo.vercel.app/'
+  live: 'https://phos-photo.vercel.app/demo.html'
 image: /images/projects/phos.webp
-imageAlt: A phos filmstrip of Santa Barbara photographs. Find your frame. Shape the light. Keep the original.
+imageStill: /images/projects/phos-still.webp
+imageAlt: My edit brings out the blue of the lake and detail in the shadows below the peaks of Torres del Paine.
+comparison:
+  before: /images/projects/phos-before.webp
+  after: /images/projects/phos-after.webp
 description: >-
-  I wanted to keep my favorite darktable presets and make editing my photos
-  a little easier. So I built a RAW photo editor for Mac.
+  All I wanted to do was brighten up somebody's face without brightening up
+  the entire picture. I ended up building a RAW photo editor for my Mac.
 tech:
   - Electron
   - Rust
@@ -22,13 +29,13 @@ If you've spent any time poking around [my photo journal](/journal/), you know I
 
 So I switched from Lightroom to [darktable](https://www.darktable.org/). And honestly, I was really happy with how my photos were coming out. I'd even created a few presets for my Sony that I used on pretty much everything I shot.
 
-But for the life of me I couldn't get comfortable with masking in darktable. All I wanted to do was brighten up someone's face without brightening up the entire picture.
+But for the life of me I couldn't get comfortable with masking in darktable.
 
 Now, could I have spent a little more time learning how to use darktable? Absolutely.
 
 I built a photo editor instead 😂
 
-**phos** is a RAW photo editor I built for my Mac using Electron, Rust and WebGPU. I can open up a folder of pictures from a trip, pick out my favorites and start editing. All of my edits live in a little JSON file alongside each photo, so when I back up the folder, they come with it.
+I called it **phos**. When I get home from a trip, I can open up a folder of RAW files, pick out my favorites and start editing. All of my edits live in a little JSON file alongside each photo, so when I back up the folder, they come with it.
 
 ## I wanted to bring my presets with me
 
@@ -56,3 +63,5 @@ So each time I apply a preset, phos uses those values as the new defaults for th
 See the people standing in the shade under the marquee? The white walls of the theater are already plenty bright. In phos I can draw an oval right over the folks standing there, soften the edges and bring up the exposure just in that spot.
 
 Which is all I wanted to do in the first place.
+
+Give it a shot on [this picture I took in Torres del Paine](https://phos-photo.vercel.app/demo.html?photo=torres-del-paine). Click on the dark patch of land in the bottom left corner and play around with the **Light** slider. See how much detail you can bring out in the shadows without losing any in the snow.

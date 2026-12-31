@@ -211,7 +211,6 @@ exports.createPages = async function ({ actions, graphql }) {
     "design-systems",
     "nonprofit",
     "apps",
-    "prototypes",
     "personal",
   ];
   WORK_CATEGORIES.forEach((category) => {
@@ -221,6 +220,15 @@ exports.createPages = async function ({ actions, graphql }) {
       context: { initialCategory: category },
     });
   });
+
+  // Keep bookmarks to the former prototype filters working on static hosts.
+  for (const section of ["work", "projects"]) {
+    actions.createPage({
+      path: `${section}/prototypes`,
+      component: path.resolve("./src/pages/work.js"),
+      context: { initialCategory: "apps" },
+    });
+  }
 
   const sanityNodes = data.allSanityPost ? data.allSanityPost.nodes : [];
   sanityNodes.forEach((post) => {
