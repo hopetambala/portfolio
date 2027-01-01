@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import * as styles from "./footer.module.css";
 
 const SOCIALS = [
@@ -21,7 +21,13 @@ const SOCIALS = [
   },
 ];
 
-const Footer = () => {
+const Footer = ({ buildYear }) => {
+  // Match Gatsby's HTML during hydration, then refresh older builds in UTC.
+  const [year, setYear] = useState(buildYear);
+  useEffect(() => {
+    setYear(String(new Date().getUTCFullYear()));
+  }, []);
+
   return (
     <footer className={styles.footer}>
       <div className="wrap">
@@ -52,7 +58,7 @@ const Footer = () => {
           </div>
         </div>
         <div className={styles.meta}>
-          <span>© {new Date().getFullYear()} Hope Tambala</span>
+          <span>© {year} Hope Tambala</span>
           <span>Made with ❤️, themed live by style-dictionary-dlite-tokens</span>
         </div>
       </div>
