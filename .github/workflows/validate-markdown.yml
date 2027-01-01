@@ -2,13 +2,13 @@ name: Validate Markdown
 
 on:
   push:
-    branches: [main, develop]
+    branches: [master, main, develop]
     paths:
       - 'src/data/**/*.md'
       - '__tests__/**'
       - '.github/workflows/validate-markdown.yml'
   pull_request:
-    branches: [main, develop]
+    branches: [master, main, develop]
     paths:
       - 'src/data/**/*.md'
       - '__tests__/**'
@@ -18,24 +18,20 @@ jobs:
   validate:
     runs-on: ubuntu-latest
 
-    strategy:
-      matrix:
-        node-version: [18.x, 20.x, 24.x]
-
     steps:
       - uses: actions/checkout@v4
 
-      - name: Use Node.js ${{ matrix.node-version }}
+      - name: Use the project's Node.js version
         uses: actions/setup-node@v4
         with:
-          node-version: ${{ matrix.node-version }}
-          cache: 'yarn'
+          node-version-file: '.nvmrc'
+          cache: 'npm'
 
       - name: Install dependencies
-        run: yarn install --frozen-lockfile
+        run: npm ci --no-audit --no-fund
 
       - name: Run markdown validation tests
-        run: yarn test
+        run: npm test -- --runInBand
 
       - name: Comment on PR if tests fail
         if: failure() && github.event_name == 'pull_request'
