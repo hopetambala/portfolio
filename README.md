@@ -135,7 +135,7 @@ Write the project story below the closing `---`. Use `description` for the short
 
 ### Project animations
 
-Set a project's animation once in [project-motion.js](src/data/project-motion.js) using its slug. For example, `"puente-collect": "network"` gives Puente Collect the same animated mark in Selected work, the Work grid and filtered views. Choose from `palette`, `network`, `blocks`, `watch`, `sneaker` and `chat`. Unmapped projects show a static arrow.
+Set a project's animation once in [project-motion.js](src/data/project-motion.js) using its slug. For example, `"puente-collect": "survey"` gives Puente Collect the same animated mark in Selected work, the Work grid and filtered views. Use a key from the `marks` collection in [ProjectMark](src/components/project-mark/project-mark.js). Unmapped projects show a static arrow.
 
 [ProjectList](src/components/project-list/project-list.js) accepts a `projects` array shaped like `SELECTED`. Set `motion` on an individual entry to override the shared choice for that list. To add a new animation, add its SVG to [ProjectMark](src/components/project-mark/project-mark.js) and its keyframes to [project-mark.css](src/components/project-mark/project-mark.css). The `project-motion` class on the row or card triggers playback on hover and keyboard focus. Touch users see the animation once as the mark scrolls into view. The marks stay still when visitors prefer reduced motion.
 

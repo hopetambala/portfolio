@@ -17,15 +17,63 @@
     animation-fill-mode: backwards;
   }
   .swatch-leaf { --mark-motion: fan; }
-  .network-edge {
+  .mark-trace {
     stroke-dasharray: 1;
-    --mark-motion: trace-network;
+    --mark-motion: draw-mark;
     --mark-easing: ease-out;
   }
   .stack-block { --mark-motion: snap-block; }
+  .column-type, .table-rows {
+    transform-box: fill-box;
+    transform-origin: left;
+    --mark-motion: reveal-lines;
+  }
+  .survey-bar {
+    transform-origin: 36px 52px;
+    --mark-motion: grow-bars;
+  }
+  .gift-lid {
+    transform-origin: 36px 35px;
+    --mark-motion: lift-lid;
+    --mark-easing: ease-in-out;
+  }
+  .photo-sun {
+    transform-origin: 48px 22px;
+    --mark-motion: brighten;
+  }
+  .exposure-knob { --mark-motion: adjust-exposure; }
+  .bowl-whisk {
+    transform-origin: 36px 36px;
+    --mark-motion: stir;
+    --mark-easing: ease-in-out;
+  }
+  .accordion-chevron {
+    transform-origin: 52px 18px;
+    --mark-motion: flip-chevron;
+  }
+  .accordion-content {
+    transform-origin: 16px 26px;
+    --mark-motion: expand-content;
+  }
+  .accordion-row { --mark-motion: slide-row; }
   .watch-dial {
     transform-origin: center;
     --mark-motion: wind-watch;
+  }
+  .bagel-seeds {
+    --mark-motion: sprinkle;
+    --mark-easing: ease-in;
+  }
+  .bagel-seeds + .bagel-seeds { --delay: 90ms; }
+  .pram-body {
+    transform-origin: 36px 48px;
+    --mark-motion: rock-pram;
+    --mark-easing: ease-in-out;
+  }
+  .wedding-heart {
+    transform-origin: 36px 17px;
+    --mark-motion: heartbeat;
+    --mark-easing: ease-in-out;
   }
   .running-shoe {
     transform-origin: 80% 70%;
@@ -39,9 +87,40 @@
   .chat-answer { --delay: 130ms; }
 }
 @keyframes fan { from { transform: rotate(0); } }
-@keyframes trace-network { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes draw-mark { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes snap-block { from { transform: translate(var(--dx), -12px) rotate(-9deg); } }
+@keyframes reveal-lines { from { transform: scaleX(0); } }
+@keyframes grow-bars { from { transform: scaleY(.1); } }
+@keyframes lift-lid {
+  40% { transform: translateY(-10px) rotate(-8deg); }
+  75% { transform: translateY(1px); }
+}
+@keyframes brighten { from { opacity: .2; transform: scale(.6); } }
+@keyframes adjust-exposure { from { transform: translateX(-26px); } }
+@keyframes stir {
+  30% { transform: rotate(-42deg); }
+  60% { transform: rotate(4deg); }
+  80% { transform: rotate(-12deg); }
+}
+@keyframes flip-chevron { from { transform: rotate(180deg); } }
+@keyframes expand-content { from { transform: scaleY(0); opacity: 0; } }
+@keyframes slide-row { from { transform: translateY(-16px); } }
 @keyframes wind-watch { from { transform: rotate(-160deg); } }
+@keyframes sprinkle {
+  0% { opacity: 0; transform: translateY(-16px); }
+  40% { opacity: 1; }
+  65% { transform: translateY(0); }
+  80% { transform: translateY(-2px); }
+}
+@keyframes rock-pram {
+  25% { transform: rotate(-9deg); }
+  65% { transform: rotate(6deg); }
+}
+@keyframes heartbeat {
+  25% { transform: scale(1.22); }
+  50% { transform: scale(1); }
+  75% { transform: scale(1.12); }
+}
 @keyframes stride {
   0% { transform: translateX(-12px) rotate(-6deg); }
   45% { transform: translateX(3px) rotate(16deg); }
