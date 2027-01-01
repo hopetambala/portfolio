@@ -15,11 +15,11 @@ links:
 image: /images/projects/dlite-mcp-cli.gif
 imageStill: /images/projects/dlite-mcp-cli.png
 imageAlt: >-
-  The dLite MCP playground looks up Puente's button tokens and compares passing
-  label contrast in Puente with a failed check in Kooky.
+  The dLite MCP playground checks primary button contrast in Puente, Kooky
+  and Survivor. Survivor's white label on orange passes at 5.07:1.
 description: >-
-  I gave Codex access to my design system through MCP. We checked one button
-  across seven themes and found a contrast issue on my own website.
+  I asked Codex to check one button across seven themes. Here's how I used
+  MCP to find a contrast issue on my own website and check the fix.
 intro: >-
   If I can ask an AI agent to build a feature, I'd like for it to be able to ask
   my design system a few questions of its own.
@@ -54,7 +54,7 @@ Apparently I had quite a bit to say.
 
 The agent can call `dlite_find_tokens` to look up `action-primary` and `text-on-primary` in the Puente theme. It gets back the CSS variable, the React Native key and the value of each token. That gives it the names to use in the code and the colors to show me in a preview.
 
-<figure class="puente-button-example">
+<figure class="dlite-button-example">
   <div data-brand="puente/default" data-mode="light"><span>Retry</span>Light · 5.66:1</div>
   <div data-brand="puente/default" data-mode="dark"><span>Retry</span>Dark · 7.05:1</div>
   <figcaption>Puente's primary button colors and the label contrast ratios returned by dLite.</figcaption>
@@ -76,11 +76,33 @@ Of the fourteen combinations in version 0.5.5, two failed. White text on Kooky's
 
 If you're wondering which theme I picked as the default for this very website, it's Survivor.
 
-Here's what I love about that follow-up question. I didn't have to give Codex a list of the themes, tell it what I'd named them or explain how to calculate contrast. If I add an eighth theme to the catalog tomorrow, I can ask the exact same question and it'll have an eighth theme to check.
+## Did I fix the button?
+
+Take a look at the little dot next to my name at the top of this page. In Survivor's light mode, I was using the same orange for that dot and the background of the **MCP playground** button.
+
+I kept that orange for the dot and picked a darker shade for `action-primary`. I did the same thing with Kooky's teal.
+
+<figure class="dlite-button-example">
+  <div data-brand="kooky/default" data-mode="light"><span>Retry</span>Kooky · 6.82:1</div>
+  <div data-brand="survivor/default" data-mode="light"><span>Retry</span>Survivor · 5.07:1</div>
+  <figcaption>Here's that same Retry button in light mode with the new colors from dLite 0.5.6.</figcaption>
+</figure>
+
+So what would've happened to the button on this page if all I'd done was update the npm package?
+
+Absolutely nothing.
+
+The button was still using `primary`, just like the dot. I switched it over to `action-primary` and had Codex compare the colors in the browser with the ones dLite returned.
+
+I also had Codex repeat the original check through MCP with version 0.5.6. **The label passed in all fourteen combinations**, including when I hovered over the button or pressed it.
+
+I got a bit more curious about Kooky and the three Survivor themes. What about links? Muted text? The outline you see when you tab to a button? Of the [440 contrast checks across those four themes](https://github.com/hopetambala/style-dictionary-dlite/blob/v0.5.6/docs/a11y-tokens.md#kooky-and-survivor-contrast-in-056), 120 had failed in 0.5.5. All 440 passed in 0.5.6.
+
+Here's what I love about that follow-up question. I didn't have to give Codex a list of the themes or explain how to calculate contrast. If I add an eighth theme tomorrow, I can ask the exact same question and it'll have an eighth theme to check.
 
 I built the server around the same [command line tools](https://hopetambala.github.io/style-dictionary-dlite/cli.html) I use locally. A designer working in Claude can ask about those colors without installing my npm package. An engineer working in Codex can point dLite at a local project and have it check the generated CSS. I have to explicitly enable writes before the agent can use dLite to rebuild those files.
 
-You can [try it in the playground](https://hopetambala.github.io/style-dictionary-dlite/mcp.html#playground). Choose **Check contrast**, switch from Puente to Kooky in light mode and click **Run tool**. Expand **Tool call & result JSON** to see an example of what the agent sends and what it gets back.
+You can [try it in the playground](https://hopetambala.github.io/style-dictionary-dlite/mcp.html#playground). Choose **Check contrast**, switch to Kooky in light mode and click **Run tool**. You should get 6.82:1. Expand **Tool call & result JSON** to see what the agent sends and what it gets back.
 
 ## Where I think design systems are headed
 

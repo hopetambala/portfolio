@@ -68,12 +68,18 @@
 
 /* ── Shared CTA style ──────────────────────────────────────────────────────── */
 .primaryAction {
-  background: var(--brand);
-  color: var(--on-brand) !important;
+  background: var(--action);
+  color: var(--on-action) !important;
   padding: 0.5rem 1rem;
   border-radius: var(--tk-dlite-semantic-border-radius-full);
 }
 .primaryAction:hover { transform: translateY(-1px); }
+.primaryAction:hover, .mobilePrimaryAction:hover {
+  background: var(--tk-dlite-semantic-color-action-primary-hover);
+}
+.primaryAction:active, .mobilePrimaryAction:active {
+  background: var(--tk-dlite-semantic-color-action-primary-active);
+}
 
 /* ── Hamburger ─────────────────────────────────────────────────────────────── */
 .hamburger {
@@ -126,13 +132,13 @@
 .mobileLinks a:last-child {
   border-bottom: none;
 }
-.mobileLinks a:hover { color: var(--brand); }
+.mobileLinks a:hover { color: var(--link); }
 
 .mobilePrimaryAction {
   display: inline-flex;
   margin-top: 1.5rem;
-  background: var(--brand);
-  color: var(--on-brand) !important;
+  background: var(--action);
+  color: var(--on-action) !important;
   padding: 0.75rem 1.4rem;
   border-radius: var(--tk-dlite-semantic-border-radius-full);
   font-family: var(--font-head);

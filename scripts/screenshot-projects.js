@@ -237,6 +237,7 @@ const CUSTOM_CAPTURES = {
       ["puente", "light", null],
       ["puente", "dark", null],
       ["kooky", "light", null],
+      ["survivor", "light", null],
     ]) {
       await page.selectOption("#tool", query ? "dlite_find_tokens" : "dlite_contrast");
       await page.selectOption("#catalog-theme", brand + "/default");
@@ -248,7 +249,7 @@ const CUSTOM_CAPTURES = {
       await page.mouse.move(0, 0);
       await page.evaluate(() => document.fonts.ready);
       const frame = await page.screenshot({ animations: "disabled" });
-      if (mode === "dark") {
+      if (brand === "survivor") {
         fs.writeFileSync(outFile.replace(".gif", ".png"), frame);
       }
       encoder.addFrame(PNG.sync.read(frame).data);

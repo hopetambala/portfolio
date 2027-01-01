@@ -123,7 +123,7 @@
 }
 .check {
   opacity: 0;
-  color: var(--brand);
+  color: var(--link);
   font-weight: 700;
 }
 .brand.isActive .check {
@@ -155,9 +155,9 @@
   color: var(--fg);
 }
 .mode.isActive {
-  background: var(--brand);
-  color: var(--on-brand);
-  border-color: var(--brand);
+  background: var(--action);
+  color: var(--on-action);
+  border-color: var(--action);
 }
 .modeIco {
   line-height: 1;

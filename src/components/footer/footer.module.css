@@ -29,7 +29,7 @@
   display: inline-flex;
 }
 .social a:hover {
-  color: var(--brand);
+  color: var(--link);
 }
 
 .meta {
