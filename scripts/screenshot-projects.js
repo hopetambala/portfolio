@@ -143,6 +143,8 @@ async function addFrames(page, encoder, count, intervalMs) {
 const CUSTOM_CAPTURES = {
   // Re-run: npm run screenshot:projects -- --only=dlite-tokens
   "dlite-tokens": async (page, outFile, browser) => {
+    // The demo opens the catalog, but the brand carousel lives on the homepage.
+    await page.goto(new URL("./", page.url()).href);
     const width = 1056;
     const height = 660;
     await page.setViewportSize({ width, height });
@@ -205,6 +207,37 @@ const CUSTOM_CAPTURES = {
       await docs.close();
     }
     fs.writeFileSync(outFile, hero.out.getData());
+    return outFile;
+  },
+
+  // Re-run: npm run screenshot:projects -- --only=dlite-mcp-cli
+  "dlite-mcp-cli": async (page, outFile) => {
+    const width = 1120;
+    const height = 700;
+    await page.setViewportSize({ width, height });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    const encoder = makeEncoder(width, height, 1);
+    encoder.setDelay(2800);
+    for (const [tool, scenario, result] of [
+      ["dlite_check", "clean", "All files match"],
+      ["dlite_check", "edited", "Changed"],
+      ["dlite_lint", "edited", "text-primary on background"],
+      ["dlite_lint", "clean", "All contrast pairs meet AA"],
+    ]) {
+      await page.selectOption("#tool", tool);
+      await page.selectOption("#scenario", scenario);
+      await page.click("#tool-form button[type=submit]");
+      await page.locator("#output").getByText(result).first().waitFor();
+      await page.locator("#playground").evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
+      await page.mouse.move(0, 0);
+      const frame = await page.screenshot({ animations: "disabled" });
+      if (tool === "dlite_lint" && scenario === "edited") {
+        fs.writeFileSync(outFile.replace(".gif", ".png"), frame);
+      }
+      encoder.addFrame(PNG.sync.read(frame).data);
+    }
+    encoder.finish();
+    fs.writeFileSync(outFile, encoder.out.getData());
     return outFile;
   },
 

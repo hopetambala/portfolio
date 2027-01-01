@@ -11,13 +11,17 @@ export const CATEGORY_LABELS = {
   professional: "Professional Work",
 };
 
-// Collect introduces the interviews that Manage picks up on the web.
-const nonprofitOrder = ["puente-collect", "puente-manage"];
+// Keep related projects together, with the introduction first.
+const categoryOrder = {
+  "design-systems": ["dlite-tokens", "dlite-mcp-cli"],
+  nonprofit: ["puente-collect", "puente-manage"],
+};
 export function orderForCategory(projects, category) {
-  if (category !== "nonprofit") return projects;
+  const order = categoryOrder[category];
+  if (!order) return projects;
   const rank = ({ frontmatter }) => {
-    const index = nonprofitOrder.indexOf(frontmatter.slug);
-    return index < 0 ? nonprofitOrder.length : index;
+    const index = order.indexOf(frontmatter.slug);
+    return index < 0 ? order.length : index;
   };
   return [...projects].sort((a, b) => rank(a) - rank(b));
 }

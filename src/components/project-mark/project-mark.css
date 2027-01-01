@@ -17,6 +17,15 @@
     animation-fill-mode: backwards;
   }
   .swatch-leaf { --mark-motion: fan; }
+  .terminal-command {
+    transform-origin: 34px 50px;
+    --mark-motion: reveal-lines;
+    --mark-easing: steps(2);
+  }
+  .terminal-cursor {
+    --mark-motion: type-command;
+    --mark-easing: steps(2);
+  }
   .mark-trace {
     stroke-dasharray: 1;
     --mark-motion: draw-mark;
@@ -87,6 +96,7 @@
   .chat-answer { --delay: 130ms; }
 }
 @keyframes fan { from { transform: rotate(0); } }
+@keyframes type-command { from { transform: translateX(-14px); } }
 @keyframes draw-mark { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes snap-block { from { transform: translate(var(--dx), -12px) rotate(-9deg); } }
 @keyframes reveal-lines { from { transform: scaleX(0); } }

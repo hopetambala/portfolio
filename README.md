@@ -121,7 +121,7 @@ date: "2026-07-06"
 selectedProject: true
 links:
   github: https://github.com/hopetambala/style-dictionary-dlite
-  live: https://hopetambala.github.io/style-dictionary-dlite
+  live: https://hopetambala.github.io/style-dictionary-dlite/catalog.html
 image: /images/projects/dlite-tokens.gif
 ---
 ```
@@ -131,7 +131,7 @@ Write the project story below the closing `---`. Use `description` for the short
 - **Project page** — Choose a unique slug using lowercase letters, numbers and hyphens. Gatsby creates `/<slug>/`. Set `active: false` to skip page creation and hide the card from Work.
 - **Work filters** — Use `design-systems`, `nonprofit`, `apps` or `personal`. For multiple filters, add a `categories` list that includes the primary `category`. Work uses this list when present. A project tagged only `professional` has its own page but stays off Work.
 - **Homepage** — The tests require a boolean `selectedProject`. To change what actually appears under Selected work, edit `SELECTED` in [`src/pages/index.js`](src/pages/index.js).
-- **Links** — Project pages support `appstore`, `website`, `live`, `github` and `npm`.
+- **Links** — Project pages support `appstore`, `website`, `live`, `cli`, `github` and `npm`.
 
 ### Project animations
 

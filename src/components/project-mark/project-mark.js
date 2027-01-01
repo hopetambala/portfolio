@@ -25,6 +25,24 @@ const marks = {
       <circle cx="36" cy="49" r="2.5" fill="var(--bg)" stroke="none" />
     </>
   ),
+  terminal: (
+    <>
+      <rect x="7" y="12" width="58" height="48" rx="6" fill="var(--bg)" />
+      <path
+        d="M7 25v-7a6 6 0 0 1 6-6h46a6 6 0 0 1 6 6v7Z"
+        fill="var(--brand)"
+      />
+      <path d="M15 18.5h.1m6 0h.1m6 0h.1" strokeWidth="3.5" />
+      <path d="m18 35 8 8-8 8" strokeWidth="3.5" />
+      <path className="terminal-command" d="M34 50h10" strokeWidth="3.5" />
+      <path
+        className="terminal-cursor"
+        d="M51 35v16"
+        stroke="var(--brand)"
+        strokeWidth="5"
+      />
+    </>
+  ),
   network: (
     <>
       <path

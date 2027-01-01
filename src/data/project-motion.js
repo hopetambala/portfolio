@@ -2,6 +2,7 @@
 export const projectMotion = {
   "collage-etsy": "blocks",
   "dlite-tokens": "palette",
+  "dlite-mcp-cli": "terminal",
   construct: "newspaper",
   "commonplace-cityblock": "healthRecord",
   "puente-collect": "survey",

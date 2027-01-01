@@ -10,7 +10,7 @@ selectedProject: true
 links:
   github: 'https://github.com/hopetambala/style-dictionary-dlite'
   npm: 'https://www.npmjs.com/package/style-dictionary-dlite-tokens'
-  live: 'https://hopetambala.github.io/style-dictionary-dlite/'
+  live: 'https://hopetambala.github.io/style-dictionary-dlite/catalog.html'
 image: /images/projects/dlite-tokens.gif
 imageStill: /images/projects/dlite-tokens.png
 imageAlt: >-

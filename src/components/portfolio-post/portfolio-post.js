@@ -19,8 +19,9 @@ const LINK_LABELS = {
   github: "GitHub",
   npm: "npm",
   live: "Live demo",
+  cli: "CLI guide",
 };
-const LINK_ORDER = ["appstore", "website", "live", "github", "npm"];
+const LINK_ORDER = ["appstore", "website", "live", "cli", "github", "npm"];
 
 export default function Post({ data }) {
   const { frontmatter, html } = data.markdownRemark;
@@ -129,6 +130,7 @@ export const query = graphql`
           github
           npm
           live
+          cli
         }
         image
         imageStill
