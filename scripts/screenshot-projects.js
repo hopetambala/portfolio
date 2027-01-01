@@ -212,26 +212,43 @@ const CUSTOM_CAPTURES = {
 
   // Re-run: npm run screenshot:projects -- --only=dlite-mcp-cli
   "dlite-mcp-cli": async (page, outFile) => {
-    const width = 1120;
-    const height = 700;
+    const width = 1280;
+    const height = 800;
     await page.setViewportSize({ width, height });
     await page.emulateMedia({ reducedMotion: "reduce" });
+    // Frame the docs introduction and the working playground side by side.
+    await page.addStyleTag({ content: `
+      main { position: fixed; inset: 0; z-index: 1; background: var(--paper);
+        display: grid; grid-template-columns: 1fr 748px; gap: 52px; padding: 60px;
+        align-items: center; }
+      main > :not(.intro, #playground), #playground > :not(.workbench) { display: none; }
+      .intro { display: flex; flex-direction: column; padding: 0; }
+      .intro img { position: static; order: -1; width: 96px; height: auto; margin-bottom: 38px; }
+      .intro h1 { max-width: none; font-size: 76px; }
+      .intro .lede { font-size: 23px; line-height: 1.45; }
+      main #playground { align-self: start; margin-top: 30px; padding: 0; border: 0; }
+      #playground .workbench { margin: 0; }
+    ` });
     const encoder = makeEncoder(width, height, 1);
     encoder.setDelay(2800);
-    for (const [tool, scenario, result] of [
-      ["dlite_check", "clean", "All files match"],
-      ["dlite_check", "edited", "Changed"],
-      ["dlite_lint", "edited", "text-primary on background"],
-      ["dlite_lint", "clean", "All contrast pairs meet AA"],
+    for (const [brand, mode, query] of [
+      ["puente", "light", "action-primary"],
+      ["puente", "light", "text-on-primary"],
+      ["puente", "light", null],
+      ["puente", "dark", null],
+      ["kooky", "light", null],
     ]) {
-      await page.selectOption("#tool", tool);
-      await page.selectOption("#scenario", scenario);
+      await page.selectOption("#tool", query ? "dlite_find_tokens" : "dlite_contrast");
+      await page.selectOption("#catalog-theme", brand + "/default");
+      await page.selectOption("#mode", mode);
+      if (query) await page.fill("#query", query);
+      else await page.selectOption("#pair", "text-on-primary/action-primary");
       await page.click("#tool-form button[type=submit]");
-      await page.locator("#output").getByText(result).first().waitFor();
-      await page.locator("#playground").evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
+      await page.locator(query ? ".token-row" : ".pair-row").first().waitFor();
       await page.mouse.move(0, 0);
+      await page.evaluate(() => document.fonts.ready);
       const frame = await page.screenshot({ animations: "disabled" });
-      if (tool === "dlite_lint" && scenario === "edited") {
+      if (mode === "dark") {
         fs.writeFileSync(outFile.replace(".gif", ".png"), frame);
       }
       encoder.addFrame(PNG.sync.read(frame).data);

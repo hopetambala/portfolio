@@ -592,6 +592,40 @@ hr.rule { border: none; border-top: 1px solid var(--line); margin: 0; }
   margin: 1.5rem auto;
   border-radius: 0;
 }
+.postbody blockquote {
+  border-inline-start: 3px solid var(--brand);
+  padding-inline-start: 1em;
+  margin: 1.5em 0;
+  color: var(--fg);
+  font-size: 1.12em;
+}
+.puente-button-example {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  margin: 1.75rem 0;
+  text-align: center;
+}
+.puente-button-example > div {
+  background: var(--tk-dlite-semantic-color-background);
+  color: var(--tk-dlite-semantic-color-text-primary);
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  padding-block: 2rem;
+  font: 0.8rem var(--font-mono);
+}
+.puente-button-example span {
+  background: var(--tk-dlite-semantic-color-action-primary);
+  color: var(--tk-dlite-semantic-color-text-on-primary);
+  border-radius: var(--tk-dlite-semantic-border-radius-md);
+  padding: .75rem 2rem;
+  font: 700 1rem var(--tk-dlite-semantic-typography-font-heading), sans-serif;
+}
+.puente-button-example figcaption {
+  grid-column: 1 / -1;
+  margin-top: .75rem;
+  font-size: .9em;
+}
 
 /* Keep each view in the same space when switching between project screenshots. */
 .postbody .project-comparison {

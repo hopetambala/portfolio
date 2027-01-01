@@ -27,6 +27,7 @@ export default function Post({ data }) {
   const { frontmatter, html } = data.markdownRemark;
   const { title, role, category, links, image, date, tech } = frontmatter;
   const { comparison } = frontmatter;
+  const intro = frontmatter.intro || (comparison && frontmatter.description);
   const categoryLabel = CATEGORY_LABELS[category] || category;
   const year = date ? new Date(date).getFullYear() : null;
 
@@ -52,9 +53,9 @@ export default function Post({ data }) {
           <h1 className="h-xl" style={{ marginTop: "0.8rem" }}>
             {title}
           </h1>
-          {comparison && frontmatter.description && (
+          {intro && (
             <p className="lede" style={{ marginTop: "1rem" }}>
-              {frontmatter.description}
+              {intro}
             </p>
           )}
           <div className="postmeta">
@@ -76,7 +77,9 @@ export default function Post({ data }) {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  {k === "live" && links.appstore ? "Web app" : LINK_LABELS[k]}{" "}
+                  {k === "live"
+                    ? links.liveLabel || (links.appstore ? "Web app" : LINK_LABELS.live)
+                    : LINK_LABELS[k]}{" "}
                   <span className="arr">→</span>
                 </a>
               ))}
@@ -116,6 +119,7 @@ export const query = graphql`
         title
         slug
         description
+        intro
         comparison {
           before
           after
@@ -130,6 +134,7 @@ export const query = graphql`
           github
           npm
           live
+          liveLabel
           cli
         }
         image
