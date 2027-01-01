@@ -1,0 +1,105 @@
+body:has(.viewer[open]) {
+  overflow: hidden;
+}
+
+.viewer {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  padding: 3.75rem 0.75rem max(0.75rem, env(safe-area-inset-bottom));
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  background: transparent;
+  color: white;
+  overflow: hidden;
+  font: 500 0.9rem/1.3 var(--font-head);
+}
+
+.viewer::backdrop {
+  background: rgb(8 10 14 / 94%);
+}
+
+.viewer[open] {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 0.75rem;
+}
+
+.stage {
+  container-type: size;
+  display: flex;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.stage > * {
+  flex: none;
+  margin: auto;
+}
+
+.stage > img {
+  width: min(100cqw, calc(100cqh * var(--ratio)));
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.stage[data-zoomed="true"] img {
+  width: min(200cqw, calc(200cqh * var(--ratio)));
+  max-width: none;
+  max-height: none;
+}
+
+.stage video,
+.comparison {
+  width: min(100cqw, 160cqh);
+  max-height: 100%;
+}
+
+.comparison img {
+  max-height: none;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.viewer button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  background: rgb(255 255 255 / 10%);
+  border: 1px solid rgb(255 255 255 / 20%);
+  border-radius: 2rem;
+  color: inherit;
+  cursor: pointer;
+  font: 2rem/1 system-ui, sans-serif;
+}
+
+.viewer button:hover {
+  background: rgb(255 255 255 / 22%);
+}
+
+.viewer :focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+
+.close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.75rem;
+}
+
+.viewer .zoom {
+  width: auto;
+  font: inherit;
+  padding-inline: 1rem;
+}

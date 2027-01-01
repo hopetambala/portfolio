@@ -527,6 +527,30 @@ hr.rule { border: none; border-top: 1px solid var(--line); margin: 0; }
   object-fit: contain;
 }
 .posthero video { aspect-ratio: 8 / 5; width: 100%; }
+.posthero[data-detail="puente-manage"] img { width: 100%; }
+button.posthero {
+  width: 100%;
+  padding: 0;
+  cursor: zoom-in;
+}
+.post-split .posthero { position: relative; }
+.expand-comparison {
+  position: absolute;
+  bottom: 0.75rem;
+  right: 0.75rem;
+  padding: 0.6rem 1rem;
+  background: var(--surface);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font: 600 0.85rem var(--font-head);
+  cursor: zoom-in;
+}
+.postbody [aria-haspopup="dialog"] { cursor: zoom-in; }
+.postbody img[role="button"]:focus-visible {
+  outline: 3px solid var(--action);
+  outline-offset: 3px;
+}
 .post-split .postmeta { column-gap: 0.65rem; }
 .post-split .posthero { margin-top: 0; }
 @media (min-width: 60rem) {
@@ -676,13 +700,39 @@ hr.rule { border: none; border-top: 1px solid var(--line); margin: 0; }
   margin: 0;
 }
 
-/* Keep the reading column centered, and let comparisons use the article gutters. */
-.postbody:has(> .case-pair) {
+/* Keep prose centered while wide figures use the article gutters. */
+.postbody:has(> :is(.case-pair, .case-wide)) {
   max-width: none;
 }
-.postbody:has(> .case-pair) > :is(p, h2, h3) {
+.postbody:has(> :is(.case-pair, .case-wide)) > :is(p, h2, h3) {
   max-width: 43rem;
   margin-inline: auto;
+}
+.case-wide {
+  max-width: 64rem;
+  margin: clamp(1.75rem, 4vw, 3rem) auto;
+}
+.case-wide a {
+  display: block;
+  cursor: zoom-in;
+}
+.case-wide img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  border: 1px solid var(--line);
+}
+.case-phones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+.case-phones a {
+  flex: 1 1 17rem;
+  min-width: 0;
+  max-width: 20rem;
 }
 .postbody :is(.case-switch, .case-pair) {
   display: grid;

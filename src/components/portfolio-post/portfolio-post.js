@@ -1,8 +1,9 @@
-import React from "react";
+import React, { useRef } from "react";
 import { graphql, Link } from "gatsby";
 import Layout from "../layout/layout";
 import ProjectImage from "../project-image";
 import PhotoComparison from "./photo-comparison";
+import ProjectLightbox from "./project-lightbox";
 import { useScrollReveal } from "../../motion";
 
 const CATEGORY_LABELS = {
@@ -33,10 +34,13 @@ export default function Post({ data }) {
 
   const heroRef = useScrollReveal();
   const contentRef = useScrollReveal();
+  const articleRef = useRef(null);
+  const Hero = comparison ? "div" : "button";
 
   return (
     <Layout>
       <article
+        ref={articleRef}
         className={`wrap ed${comparison ? " post-split" : ""}`}
         style={{ paddingBottom: "clamp(4rem, 9vw, 9rem)" }}
       >
@@ -88,9 +92,19 @@ export default function Post({ data }) {
         </header>
 
         {image && (
-          <div ref={heroRef} data-detail={frontmatter.slug} className="scroll-reveal posthero">
+          <Hero
+            ref={heroRef}
+            data-detail={frontmatter.slug}
+            className="scroll-reveal posthero"
+            aria-haspopup={comparison ? undefined : "dialog"}
+          >
             {comparison ? (
-              <PhotoComparison {...comparison} alt={frontmatter.imageAlt} />
+              <>
+                <PhotoComparison {...comparison} alt={frontmatter.imageAlt} />
+                <button className="expand-comparison" aria-haspopup="dialog">
+                  Expand comparison
+                </button>
+              </>
             ) : (
               <ProjectImage
                 image={image}
@@ -98,7 +112,7 @@ export default function Post({ data }) {
                 alt={frontmatter.imageAlt || `${title} screenshot`}
               />
             )}
-          </div>
+          </Hero>
         )}
 
         <div
@@ -107,6 +121,11 @@ export default function Post({ data }) {
           dangerouslySetInnerHTML={{ __html: html }}
         />
       </article>
+      <ProjectLightbox
+        key={frontmatter.slug}
+        articleRef={articleRef}
+        post={data.markdownRemark}
+      />
     </Layout>
   );
 }

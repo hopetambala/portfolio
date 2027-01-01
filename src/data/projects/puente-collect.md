@@ -37,8 +37,14 @@ It'd be a little ridiculous of me to ask somebody to do that every time they fin
 
 So you can conduct an entire interview offline. You can also switch between Spanish, Haitian Creole and English, starting with the very first screen you see when you open the app.
 
-![Language selection with the interface already switched to Haitian Creole](/images/projects/puente-collect-language-switch.png)
-![An offline banner above the resident form explaining how the phone will save it](/images/projects/puente-offline.webp)
+<figure class="case-wide case-phones">
+  <a href="/images/projects/puente-collect-language-switch.png">
+    <img src="/images/projects/puente-collect-language-switch.png" width="500" height="1084" loading="lazy" alt="Language selection with the interface already switched to Haitian Creole">
+  </a>
+  <a href="/images/projects/puente-offline.webp">
+    <img src="/images/projects/puente-offline.webp" width="648" height="1407" loading="lazy" alt="An offline banner above the resident form explaining how the phone will save it">
+  </a>
+</figure>
 
 ## A newfound appreciation for paper
 
@@ -50,11 +56,46 @@ The phone, having done exactly what I'd told it to do, cleared both records from
 
 I changed the API to report what happened to each individual record. Now the app hangs on to a form until the server confirms it's received that particular form. You can see what still needs to go through and retry it when you have service.
 
-![One sample resident form waiting to sync, with a Retry button](/images/projects/puente-waiting.webp)
-![The Offline Sync screen after the last queued record has gone through](/images/projects/puente-synced.webp)
+<figure class="case-wide case-phones">
+  <a href="/images/projects/puente-waiting.webp">
+    <img src="/images/projects/puente-waiting.webp" width="648" height="1407" loading="lazy" alt="One sample resident form waiting to sync, with a Retry button">
+  </a>
+  <a href="/images/projects/puente-synced.webp">
+    <img src="/images/projects/puente-synced.webp" width="648" height="1407" loading="lazy" alt="The Offline Sync screen after the last queued record has gone through">
+  </a>
+</figure>
 
 There are also a number of things people can do in the app now that previously required a phone call to me. Finding a record and correcting a spelling mistake, for example.
 
 As much as I enjoy hearing from people, I'm particularly happy about that last one.
 
-If you're interested in what we do with all of this information once we have it, I wrote about that over on [Puente Manage](/puente-manage/).
+## A brief tangent about the settings screen
+
+I used a library called Reanimated to get the rows on the settings screen to fade in and slide up ever so slightly, one after the other.
+
+One of those rows was a switch I'd added to tone down the animations in the app.
+
+I'll give you one guess as to which screen completely ignored that setting.
+
+I'd gone through the trouble of writing a React hook called `useMotion` so I could account for people's motion preferences in one place. It would've been particularly useful had I used it here.
+
+Now if you turn on Calm Mode in Collect, the animation is shorter. If you've asked your phone to reduce motion, the rows are just there.
+
+I also put “On” and “Off” next to the switch. If you've ever tried to figure out what color something is on your phone in direct sunlight, you can probably appreciate why that'd be helpful to somebody going door to door.
+
+While we're in Settings, take a look at what happens to the Environmental Health form when you switch over to dark mode.
+
+<figure class="case-wide case-phones">
+  <a href="/images/projects/puente-collect-forms-light.png">
+    <img src="/images/projects/puente-collect-forms-light.png" width="1320" height="2868" loading="lazy" alt="The Collect Data screen in light mode with dark text on the light green Environmental Health card">
+  </a>
+  <a href="/images/projects/puente-collect-forms-dark.png">
+    <img src="/images/projects/puente-collect-forms-dark.png" width="1320" height="2868" loading="lazy" alt="The same screen in dark mode with light text on the dark green Environmental Health card">
+  </a>
+</figure>
+
+Both shades of green come from [dLite](/dlite-tokens/), the design system I use for Collect and Manage. Getting ahold of the appropriate shade of green was relatively easy. Figuring out *when* to ask for it tripped me up a bit.
+
+I'd written a good bit of my styling logic outside of my React Native components, so it ran once when the file loaded. I moved that work into the components so they'd pick up the new colors every time you changed the theme.
+
+If you're interested in what we do with all of the information we collect on those visits, I wrote about that over on [Puente Manage](/puente-manage/).
