@@ -585,6 +585,13 @@ hr.rule { border: none; border-top: 1px solid var(--line); margin: 0; }
   border-radius: var(--tk-dlite-semantic-border-radius-lg);
   margin: 0.5rem 0.35rem;
 }
+.postbody .token-example img {
+  display: block;
+  width: 100%;
+  max-width: 32rem;
+  margin: 1.5rem auto;
+  border-radius: 0;
+}
 
 /* Keep each view in the same space when switching between project screenshots. */
 .postbody .project-comparison {

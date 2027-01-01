@@ -10,11 +10,15 @@ selectedProject: true
 links:
   github: 'https://github.com/hopetambala/style-dictionary-dlite'
   npm: 'https://www.npmjs.com/package/style-dictionary-dlite-tokens'
-  live: 'https://hopetambala.github.io/style-dictionary-dlite'
+  live: 'https://hopetambala.github.io/style-dictionary-dlite/'
 image: /images/projects/dlite-tokens.gif
+imageStill: /images/projects/dlite-tokens.png
+imageAlt: >-
+  The dLite homepage changes its type and colors to match each illustrated brand
+  card.
 description: >-
-  I build design systems at work and in my free time for fun projects!
-  You can play around with this one right here on my website.
+  I built a design system for my personal projects. It took a sneaker app for me
+  to realize I'd been using my own tokens wrong.
 tech:
   - Style Dictionary
   - DTCG
@@ -27,8 +31,6 @@ If you've spent any significant amount of time talking to me about software engi
 I've had the opportunity to work on a few professionally and figured it'd be interesting to take a stab at building one for all of my personal projects.
 
 If you're wondering what a design token is, go ahead and change the theme of this website. Try Puente and then Kooky. Pay attention to what happens to the typeface I'm using for the headings as well as the colors.
-
-![Cycling through the live token preview: Kooky (teal/yellow) in light and dark, Sneaks (near-monochrome ink + red) in light and dark, Puente (blue/yellow) in dark, and Survivor's Jungle theme (green) in light](/images/projects/dlite-tokens-brands.gif)
 
 ## How many different ways can I say blue?
 
@@ -45,6 +47,13 @@ I'd gone through the trouble of creating separate tokens for `color.brand` and `
 I wanted most of [SNEAKS](/sneaks/) to be black and white and to use this really vibrant red to draw your attention to the things you could interact with. All of a sudden it mattered which token I'd used for a button.
 
 I ended up going back and using the tokens the way I'd intended for other engineers to use them.
+
+Go to [Try a token](https://hopetambala.github.io/style-dictionary-dlite/design-system.html#preview) and click the little blue “Copy token” button for Puente. Paste it somewhere. Now switch to Sneaks and do the same thing with the red button. You'll have pasted the exact same thing twice.
+
+<picture class="token-example">
+  <source media="(prefers-reduced-motion: reduce)" srcset="/images/projects/dlite-tokens-brands.png">
+  <img src="/images/projects/dlite-tokens-brands.gif" width="1000" height="344" loading="lazy" alt="The primary action button is blue for Puente, red for Sneaks and teal for Kooky. Each brand has a light and a dark mode.">
+</picture>
 
 ## Getting this thing out of my own way
 

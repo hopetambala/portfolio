@@ -141,6 +141,73 @@ async function addFrames(page, encoder, count, intervalMs) {
 }
 
 const CUSTOM_CAPTURES = {
+  // Re-run: npm run screenshot:projects -- --only=dlite-tokens
+  "dlite-tokens": async (page, outFile, browser) => {
+    const width = 1056;
+    const height = 660;
+    await page.setViewportSize({ width, height });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    const hero = makeEncoder(width, height, 1);
+    hero.setDelay(2200);
+    const cards = page.locator("#indicators button");
+    await cards.first().waitFor();
+    for (const [index, card] of (await cards.all()).entries()) {
+      // Keep the site's original landing page as the opening frame.
+      if (index) await card.click();
+      await page.mouse.move(0, 0);
+      await page.locator("#illustration").evaluate((img) => img.decode());
+      await page.evaluate(() => document.fonts.ready);
+      const frame = await page.screenshot({ animations: "disabled" });
+      if (!index) fs.writeFileSync(outFile.replace(".gif", ".png"), frame);
+      hero.addFrame(PNG.sync.read(frame).data);
+    }
+    hero.finish();
+
+    // Start with the docs' default Puente sample, independent of the carousel.
+    const docs = await browser.newPage({ deviceScaleFactor: 2, reducedMotion: "reduce" });
+    try {
+      await docs.goto(new URL("design-system.html", page.url()).href);
+      // Keep the crop steady as the fonts and button shapes change.
+      await docs.addStyleTag({ content: `
+        #preview .demo {
+          position: fixed; left: 400px; top: 200px; z-index: 1; margin: 0;
+          width: 500px; height: 172px; display: flex; flex-direction: column;
+        }
+        #preview .sample { flex: 1; }
+      ` });
+      const sample = makeEncoder(1000, 344, 1);
+      sample.setThreshold(100);
+      sample.setDelay(2000);
+      const file = outFile.replace(".gif", "-brands");
+      for (const [brand, mode] of [
+        ["puente", "Light"], ["sneaks", "Light"], ["sneaks", "Dark"],
+        ["kooky", "Dark"], ["kooky", "Light"], ["puente", "Dark"],
+      ]) {
+        const current = await docs.locator("#theme").inputValue();
+        if ((current || "puente") !== brand) {
+          await docs.locator("#theme").selectOption(brand);
+          await docs.locator("#sample-copy:enabled").waitFor();
+        }
+        const toggle = docs.getByRole("button", { name: mode, exact: true });
+        if (await toggle.getAttribute("aria-pressed") === "false") await toggle.click();
+        await docs.mouse.move(0, 0);
+        await docs.locator("#sample-copy:enabled").waitFor();
+        await docs.evaluate(() => document.fonts.ready);
+        const frame = await docs.locator("#preview .demo").screenshot({ animations: "disabled" });
+        if (brand === "sneaks" && mode === "Light") fs.writeFileSync(file + ".png", frame);
+        const png = PNG.sync.read(frame);
+        if (png.width !== 1000 || png.height !== 344) throw new Error("Unexpected token sample size");
+        sample.addFrame(png.data);
+      }
+      sample.finish();
+      fs.writeFileSync(file + ".gif", sample.out.getData());
+    } finally {
+      await docs.close();
+    }
+    fs.writeFileSync(outFile, hero.out.getData());
+    return outFile;
+  },
+
   // Re-run: npm run screenshot:projects -- --only=operation-santa
   "operation-santa": async (page, outFile) => {
     // Use the site's fictional season, including the letter editor from the

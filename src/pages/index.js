@@ -10,7 +10,7 @@ import { useTheme } from "../theme/theme-provider";
 
 const SELECTED = [
   // { slug: "collage-etsy", title: "Collage @ Etsy", role: "Sr. SWE · Design Systems", tags: "React/TS · Storybook", image: "/images/projects/collage-etsy.gif" },
-  { slug: "dlite-tokens", title: "dLite Design System", role: "Open source", tags: "Tokens · DTCG", image: "/images/projects/dlite-tokens.gif" },
+  { slug: "dlite-tokens", title: "dLite Tokens", role: "Open source", tags: "Style Dictionary · DTCG", image: "/images/projects/dlite-tokens.gif", imageStill: "/images/projects/dlite-tokens.png" },
   { slug: "puente-collect", title: "Puente Collect & Manage", role: "Nonprofit", tags: "React Native · Next.js · Flask · Django · AWS", image: "/images/projects/puente-manage-hero.gif" },
   { slug: "construct", title: "Construct", role: "Design and Software Engineer", tags: "Python · Next.js · dLite · Sanity", image: "/images/projects/construct-still.png" },
   { slug: "try", title: "Try", role: "App Store", tags: "Swift · watchOS · HealthKit", image: "/images/projects/try-still.webp" },
