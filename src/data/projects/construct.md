@@ -13,8 +13,12 @@ image: /images/projects/construct-preview.mp4
 imageStill: /images/projects/construct-still.png
 imageAlt: The same lighthouse story in a folded newspaper, on a desktop homepage and on a phone.
 description: >-
-  I gave an AI agent my design system and asked it to redesign a local newspaper.
-  Then I had to figure out how to grade its work.
+  I worked on ad tech at The Washington Post. Here's how that shaped the way
+  I taught an AI agent to redesign a local newspaper.
+intro: >-
+  I spent almost two years building advertising products at The Washington
+  Post. When I asked an AI agent to redesign a local paper, I wanted to see
+  what it would do with the ads.
 tech:
   - Python
   - Next.js
@@ -22,17 +26,29 @@ tech:
   - Sanity
 ---
 
-For a little bit of context, I took a look at the homepage of *Altadena Now*, a local newspaper in Southern California, on a screen that was 390 pixels wide. The homepage was 1,185 pixels wide.
+I was a software engineer on The Post's Research, Experimentation and Design team (RED). We built advertising products for The Post, its advertisers and other publishers. Part of my job was connecting Zeus, The Post's ad rendering engine, to the other tools we used in-house.
 
-That's a pretty significant amount of scrolling to do horizontally to get to the part of the website where you're supposed to scroll vertically.
+Now, say you're halfway through reading a story on your phone and an ad loads a few paragraphs above you. If I didn't account for the height of that ad when I laid out the page, you just lost your place.
 
-I put together a redesign of the paper on my own. (Nobody at *Altadena Now* asked me to do this.) I wanted to see how much of the work I typically do when I design and build a website I could teach an AI agent to do.
+I built **Construct**, a set of tools in Python, to walk an AI agent through a redesign. One of the things I have it do is figure out how much room to leave for an ad on a phone and on a desktop before the ad loads.
+
+## Take a look at the ad.
+
+Here's the homepage of *Altadena Now*, a local newspaper in Southern California. On my phone, I could see the entire banner at the top of the page asking Eaton Fire survivors to take a survey.
+
+I could also see the “A” in *Altadena Now*.
+
+The homepage was 1,185 pixels wide. My screen was 390 pixels wide. I put together a redesign of the paper on my own. (Nobody at *Altadena Now* asked me to do this.)
 
 <figure id="mobile-homepage" class="case-pair" aria-label="Altadena Now homepage on a phone">
   <a href="/images/projects/construct/before-home-mobile.jpg"><span>Before</span><img src="/images/projects/construct/before-home-mobile.jpg" width="780" height="1688" loading="lazy" alt="Only the left side of the paper fits. The masthead, lead photo and headline all run off the right edge."></a>
   <a href="/images/projects/construct/after-home-mobile.jpg"><span>My redesign</span><img src="/images/projects/construct/after-home-mobile.jpg" width="780" height="1688" loading="lazy" alt="The full Altadena Now masthead, headline and summary fit above the photo of the LA County supervisors."></a>
   <figcaption>Same homepage, same 390-pixel screen. I took both screenshots on October 17, 2026.</figcaption>
 </figure>
+
+In my version, you can read the name of the paper and the lead story's headline before you get to an ad.
+
+I also wanted to make sure you could tell what somebody paid to put on the page and what the newsroom reported. So one of the things I have Construct look for is the word “Advertisement.” It found 41 of those labels across 25 pages of my redesign, including the homepage.
 
 ## I already had a design system.
 
@@ -52,7 +68,7 @@ Take a look at the picture of the five LA County supervisors. On the original si
 
 ## What am I actually checking for?
 
-I built **Construct**, a set of tools in Python that I use to walk the agent through a redesign. Before it writes any code, it has to go through the existing site and account for the pages and the content on them. For a newspaper, I got pretty particular about what the agent could edit. It can change how a reporter's story is laid out. It has to leave what the reporter wrote alone.
+Before the agent writes any code, it has to go through the existing site and account for the pages and the content on them. For a newspaper, I got pretty particular about what the agent could edit. It can change how a reporter's story is laid out. It has to leave what the reporter wrote alone.
 
 For instance, the headline on this school board story takes up five lines on my phone. I could've made my life a whole lot easier by shortening it. I also would've made myself an editor at *Altadena Now*.
 

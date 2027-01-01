@@ -66,19 +66,13 @@ Had I told the agent to use white text, I would've been pretty happy with the fi
 
 With `dlite_contrast`, the agent can check the label against the button background in each mode. dLite returns the contrast ratio, the minimum for that pairing and whether it passed. Both of Puente's buttons cleared the 4.5:1 minimum.
 
-## How about the rest of them?
+## Checking all seven themes
 
-This is the part of the exercise where I probably should've quit while I was ahead.
+I asked Codex to run the same check for every theme in dLite, in both light and dark mode. It got the list of themes by calling `dlite_list_themes` on my [hosted MCP server](https://hopetambala.github.io/style-dictionary-dlite/mcp.html#connect).
 
-While putting this page together, I had Codex ask my [hosted MCP server](https://hopetambala.github.io/style-dictionary-dlite/mcp.html#connect) for every theme in dLite. It used the results of `dlite_list_themes` to run that same contrast check in light and dark mode for each one.
+Two of the fourteen checks failed in dLite 0.5.5, both in light mode. White text on Kooky's teal came back at 2.82:1 and white text on Survivor's orange at 3.28:1.
 
-Of the fourteen combinations in version 0.5.5, two failed. White text on Kooky's teal came back at 2.82:1. White text on the default Survivor orange came back at 3.28:1.
-
-If you're wondering which theme I picked as the default for this very website, it's Survivor.
-
-## Did I fix the button?
-
-Take a look at the little dot next to my name at the top of this page. In Survivor's light mode, I was using the same orange for that dot and the background of the **MCP playground** button.
+I use Survivor as the default theme for this site, so that second result applied to the **MCP playground** button at the top of this page. I'd used the same orange for the button background and the little dot next to my name.
 
 I kept that orange for the dot and picked a darker shade for `action-primary`. I did the same thing with Kooky's teal.
 
@@ -88,11 +82,7 @@ I kept that orange for the dot and picked a darker shade for `action-primary`. I
   <figcaption>Here's that same Retry button in light mode with the new colors from dLite 0.5.6.</figcaption>
 </figure>
 
-So what would've happened to the button on this page if all I'd done was update the npm package?
-
-Absolutely nothing.
-
-The button was still using `primary`, just like the dot. I switched it over to `action-primary` and had Codex compare the colors in the browser with the ones dLite returned.
+I still had to make a change on this site. Both the dot and the button were using `primary`, so updating the npm package alone would've left them the same color. I switched the button over to `action-primary` and had Codex compare the colors in the browser with the ones dLite returned.
 
 I also had Codex repeat the original check through MCP with version 0.5.6. **The label passed in all fourteen combinations**, including when I hovered over the button or pressed it.
 

@@ -74,10 +74,10 @@
   border-radius: var(--tk-dlite-semantic-border-radius-full);
 }
 .primaryAction:hover { transform: translateY(-1px); }
-.primaryAction:hover, .mobilePrimaryAction:hover {
+.primaryAction:hover, .mobileLinks .mobilePrimaryAction:hover {
   background: var(--tk-dlite-semantic-color-action-primary-hover);
 }
-.primaryAction:active, .mobilePrimaryAction:active {
+.primaryAction:active, .mobileLinks .mobilePrimaryAction:active {
   background: var(--tk-dlite-semantic-color-action-primary-active);
 }
 
@@ -120,7 +120,7 @@
   padding: 2rem 2rem;
   gap: 0;
 }
-.mobileLinks a {
+.mobileLinks a:not(.mobilePrimaryAction) {
   font-family: var(--font-head);
   font-weight: 700;
   font-size: 1.5rem;
@@ -129,23 +129,19 @@
   padding: 1rem 0;
   border-bottom: 1px solid var(--line-soft);
 }
-.mobileLinks a:last-child {
-  border-bottom: none;
-}
-.mobileLinks a:hover { color: var(--link); }
+.mobileLinks a:not(.mobilePrimaryAction):hover { color: var(--link); }
 
-.mobilePrimaryAction {
+.mobileLinks .mobilePrimaryAction {
   display: inline-flex;
   margin-top: 1.5rem;
   background: var(--action);
-  color: var(--on-action) !important;
+  color: var(--on-action);
   padding: 0.75rem 1.4rem;
   border-radius: var(--tk-dlite-semantic-border-radius-full);
   font-family: var(--font-head);
   font-weight: 700;
   font-size: 1rem;
   align-self: flex-start;
-  border-bottom: none !important;
 }
 
 @media (max-width: 768px) {
